@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-4">The link may be old or mistyped.</p>
       <p className="mt-8 flex flex-wrap gap-3">
         <Link href="/" className="btn">
-          Open the route map
+          Go to the home page
         </Link>
         <Link href="/track" className="btn-quiet">
           Check status

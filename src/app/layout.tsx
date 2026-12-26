@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Anek_Latin } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const latin = Anek_Latin({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-anek", display: "swap" });
-const devanagari = Anek_Devanagari({
-  subsets: ["devanagari"],
-  axes: ["wdth"],
-  variable: "--font-anek-hi",
+const poppins = Poppins({
+  subsets: ["latin", "latin-ext", "devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -30,7 +28,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${latin.variable} ${devanagari.variable}`}>
+    <html lang="en-IN" className={poppins.variable}>
       <body>{children}</body>
     </html>
   );

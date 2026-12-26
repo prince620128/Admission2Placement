@@ -1,11 +1,104 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { site } from "@/config/site";
+import { Icon } from "./icon";
 
-export function PageHead({ title, children }: { title: string; children?: ReactNode }) {
+export type Crumb = { href: string; name: string };
+
+export function Crumbs({ items, current }: { items: Crumb[]; current: string }) {
+  const all = [{ href: "/", name: "Home" }, ...items];
   return (
-    <div className="wrap pt-12 pb-10 md:pt-16">
-      <h1 className="max-w-[22ch] text-3xl">{title}</h1>
-      {children && <div className="mt-5 max-w-[62ch] text-lg text-ink-soft">{children}</div>}
+    <nav aria-label="Breadcrumb" className="no-print text-xs text-ink-soft">
+      <ol className="flex flex-wrap items-center gap-1">
+        {all.map((c) => (
+          <li key={c.href} className="flex items-center gap-1">
+            <Link href={c.href} className="py-1 hover:text-stamp hover:underline">
+              {c.name}
+            </Link>
+            <Icon name="right" className="size-3" />
+          </li>
+        ))}
+        <li aria-current="page" className="py-1 text-ink">
+          {current}
+        </li>
+      </ol>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [...items.map((c) => ({ name: c.name, item: `${site.url}${c.href}` })), { name: current }].map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })),
+        }}
+      />
+    </nav>
+  );
+}
+
+export function PageHead({ title, crumbs, crumb, children }: { title: string; crumbs?: Crumb[]; crumb?: string; children?: ReactNode }) {
+  return (
+    <div className="mb-10 bg-platform">
+      <div className="wrap pt-4 pb-8 md:pb-10">
+        <Crumbs items={crumbs ?? []} current={crumb ?? title} />
+        <h1 className="mt-4 max-w-[34ch] text-3xl">{title}</h1>
+        {children && <div className="mt-3 max-w-[72ch] text-ink-soft">{children}</div>}
+      </div>
     </div>
+  );
+}
+
+/** A section heading with an optional link on the right. */
+export function SectionHead({ title, text, href, link, id }: { title: string; text?: ReactNode; href?: string; link?: string; id?: string }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div>
+        <h2 id={id} className="text-2xl">
+          {title}
+        </h2>
+        {text && <p className="mt-1.5 max-w-[70ch] text-sm text-ink-soft md:text-base">{text}</p>}
+      </div>
+      {href && (
+        <Link href={href} className="btn-quiet">
+          {link}
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function Faqs({ items, schema = true }: { items: { q: string; a: string }[]; schema?: boolean }) {
+  return (
+    <div className="space-y-3">
+      {items.map((f) => (
+        <details key={f.q} className="group card shadow-none open:border-stamp">
+          <summary className="flex min-h-13 list-none items-center justify-between gap-4 px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <Icon name="down" className="size-5 text-stamp group-open:rotate-180" />
+          </summary>
+          <p className="max-w-[80ch] px-4 pb-4 text-sm text-ink-soft">{f.a}</p>
+        </details>
+      ))}
+      {schema && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+export function Ticks({ items, className = "" }: { items: string[]; className?: string }) {
+  return (
+    <ul className={`space-y-2.5 ${className}`}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5">
+          <Icon name="check" className="mt-0.5 size-5 text-done" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

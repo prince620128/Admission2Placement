@@ -2,64 +2,191 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { tools } from "@/data/nav";
+import { Icon, type IconId } from "./icon";
 import { Logo } from "./logo";
 
-const nav = [
-  { href: "/programs", label: "Courses" },
-  { href: "/nios-vs-bosse", label: "10th and 12th" },
-  { href: "/verify", label: "Verify a college" },
-  { href: "/proof", label: "Our proof" },
-  { href: "/track", label: "Check status" },
-];
+export type MenuCategory = { id: string; name: string; tagLine: string; courses: { slug: string; name: string; fullName: string; icon: IconId }[] };
 
-export function Header() {
+export function Header({ menu }: { menu: MenuCategory[] }) {
   const pathname = usePathname();
-  const menu = useRef<HTMLDetailsElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  function closeMenus(except?: EventTarget | null) {
+    for (const d of bar.current?.querySelectorAll("details") ?? []) if (d !== except) d.open = false;
+  }
 
   useEffect(() => {
-    if (menu.current) menu.current.open = false;
+    closeMenus();
+    drawer.current?.close();
   }, [pathname]);
 
-  const items = nav.map((item) => (
-    <Link
-      key={item.href}
-      href={item.href}
-      aria-current={pathname.startsWith(item.href) ? "page" : undefined}
-      className="py-2 font-medium decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
-    >
-      {item.label}
-    </Link>
-  ));
+  useEffect(() => {
+    const outside = (e: MouseEvent) => {
+      if (!(e.target as Element).closest("header details")) closeMenus();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const open = bar.current?.querySelector<HTMLDetailsElement>("details[open]");
+      if (open) {
+        open.open = false;
+        open.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("click", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("click", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+
+  const top = (href: string) => (pathname.startsWith(href) ? "page" : undefined);
+  const item = "flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium whitespace-nowrap hover:bg-platform aria-[current=page]:text-stamp";
 
   return (
-    <header className="sticky top-0 z-20 border-b border-rule bg-white">
-      <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Admission2Placement home" className="rounded-sm">
+    <header ref={bar} className="sticky top-0 z-30 border-b border-rule bg-white">
+      <div className="wrap flex h-16 items-center gap-2 lg:h-20 lg:gap-4">
+        <button type="button" aria-label="Open menu" onClick={() => drawer.current?.showModal()} className="-ml-2 grid size-11 place-items-center rounded-md hover:bg-platform lg:hidden">
+          <Icon name="menu" className="size-6" />
+        </button>
+        <Link href="/" aria-label="Admission2Placement home" className="mr-auto rounded-sm lg:mr-2">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
-          {items}
-          <Link href="/apply" className="btn min-h-11">
-            Start application
+
+        <nav aria-label="Main" className="mr-auto hidden items-center lg:flex">
+          <details className="group" onToggle={(e) => e.currentTarget.open && closeMenus(e.currentTarget)}>
+            <summary className={`${item} list-none [&::-webkit-details-marker]:hidden`}>
+              Explore courses
+              <Icon name="down" className="size-4 group-open:rotate-180" />
+            </summary>
+            <CourseMenu menu={menu} onPick={() => closeMenus()} />
+          </details>
+          <Link href="/universities" aria-current={top("/universit")} className={item}>
+            Universities
+          </Link>
+          <details className="group relative" onToggle={(e) => e.currentTarget.open && closeMenus(e.currentTarget)}>
+            <summary className={`${item} list-none [&::-webkit-details-marker]:hidden`}>
+              Tools
+              <Icon name="down" className="size-4 group-open:rotate-180" />
+            </summary>
+            <ul className="absolute top-full left-0 z-10 mt-2 grid w-[36rem] grid-cols-2 gap-1 rounded-lg border border-rule bg-white p-3 shadow-pop">
+              {tools.map((t) => (
+                <li key={t.href}>
+                  <Link href={t.href} onClick={() => closeMenus()} className="flex gap-3 rounded-md p-2.5 hover:bg-platform">
+                    <Icon name={t.icon} className="mt-0.5 size-5 text-stamp" />
+                    <span>
+                      <span className="block text-sm font-semibold">{t.name}</span>
+                      <span className="block text-xs text-ink-soft">{t.text}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <Link href="/nios-vs-bosse" aria-current={top("/nios-vs-bosse")} className={`${item}`}>
+            10th and 12th
           </Link>
         </nav>
-        <details ref={menu} className="group lg:hidden">
-          <summary className="flex min-h-11 list-none items-center rounded-md px-3 font-semibold [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Menu</span>
-            <span className="hidden group-open:inline">Close</span>
-          </summary>
-          <nav
-            aria-label="Main"
-            className="absolute inset-x-0 top-16 flex flex-col gap-1 border-b border-rule bg-white px-5 pt-3 pb-6 text-lg"
-          >
-            {items}
-            <Link href="/apply" className="btn mt-3">
-              Start application
-            </Link>
-          </nav>
-        </details>
+
+        <Link href="/track" className="hidden min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap hover:bg-platform xl:flex">
+          Check status
+        </Link>
+        <Link href="/suggest" className="btn-quiet hidden whitespace-nowrap md:inline-flex">
+          <Icon name="spark" className="size-4" />
+          Find my university
+        </Link>
+        <Link href="/apply" className="btn px-4 whitespace-nowrap">
+          <span className="sm:hidden">Apply</span>
+          <span className="max-sm:hidden">Apply now</span>
+        </Link>
       </div>
+
+      <dialog ref={drawer} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} className="m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none overflow-y-auto bg-white p-0 backdrop:bg-ink/50">
+        <div className="flex h-16 items-center justify-between border-b border-rule px-5">
+          <Logo />
+          <button type="button" aria-label="Close menu" onClick={() => drawer.current?.close()} className="-mr-2 grid size-11 place-items-center rounded-md hover:bg-platform">
+            <Icon name="close" className="size-6" />
+          </button>
+        </div>
+        <nav aria-label="Main" className="px-5 pt-3 pb-10">
+          {menu.map((c) => (
+            <details key={c.id} name="drawer" className="group border-b border-rule">
+              <summary className="flex min-h-13 list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                <span className="font-medium">{c.name}</span>
+                <Icon name="down" className="size-4 group-open:rotate-180" />
+              </summary>
+              <ul className="pb-3">
+                {c.courses.map((course) => (
+                  <li key={course.slug}>
+                    <Link href={`/courses/${course.slug}`} className="flex min-h-11 items-center gap-3 rounded-md px-2 text-sm hover:bg-platform">
+                      <Icon name={course.icon} className="size-5 text-stamp" />
+                      {course.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <ul className="pt-2">
+            {[{ href: "/universities", name: "Universities", icon: "library" as IconId }, ...tools].map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} className="flex min-h-11 items-center gap-3 rounded-md px-2 text-sm font-medium hover:bg-platform">
+                  <Icon name={t.icon} className="size-5 text-stamp" />
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </dialog>
     </header>
+  );
+}
+
+function CourseMenu({ menu, onPick }: { menu: MenuCategory[]; onPick: () => void }) {
+  const [active, setActive] = useState(menu[1]?.id ?? menu[0].id);
+  const shown = menu.find((c) => c.id === active)!;
+  return (
+    <div className="absolute inset-x-0 top-full z-10">
+      <div className="wrap">
+        <div className="mt-2 grid grid-cols-[15rem_1fr] overflow-hidden rounded-lg border border-rule bg-white shadow-pop">
+          <ul className="bg-platform p-3">
+            {menu.map((c) => (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  aria-pressed={c.id === active}
+                  onClick={() => setActive(c.id)}
+                  onMouseEnter={() => setActive(c.id)}
+                  className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left aria-pressed:bg-white aria-pressed:shadow-card"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold">{c.name}</span>
+                    <span className="block text-xs text-ink-soft">{c.tagLine}</span>
+                  </span>
+                  <Icon name="right" className="size-4 text-ink-soft" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <ul className="grid auto-rows-min grid-cols-3 gap-1 p-4">
+            {shown.courses.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/courses/${c.slug}`} onClick={onPick} className="flex gap-3 rounded-md p-3 hover:bg-platform">
+                  <Icon name={c.icon} className="mt-0.5 size-5 text-stamp" />
+                  <span>
+                    <span className="block text-sm font-semibold">{c.name}</span>
+                    <span className="block text-xs text-ink-soft">{c.fullName}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }

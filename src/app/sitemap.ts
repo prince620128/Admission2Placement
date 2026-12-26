@@ -1,8 +1,24 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { programs } from "@/data/programs";
+import { courseFor, courses } from "@/data/catalog/courses";
+import { fees } from "@/data/catalog/fees";
+import { universities } from "@/data/catalog/universities";
+import { tools } from "@/data/nav";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/programs", "/nios-vs-bosse", "/verify", "/proof", "/apply", "/track", "/contact", "/privacy", "/terms", "/refunds"];
-  return [...pages, ...programs.map((p) => `/programs/${p.slug}`)].map((path) => ({ url: `${site.url}${path}` }));
+  const paths = [
+    "",
+    "/courses",
+    "/universities",
+    "/apply",
+    "/privacy",
+    "/terms",
+    "/refunds",
+    ...tools.map((t) => t.href),
+    ...courses.map((c) => `/courses/${c.slug}`),
+    ...universities.map((u) => `/university/${u.slug}`),
+    // Only the course pages that search engines may index. See their generateMetadata.
+    ...fees.map((f) => `/university/${f.university}/${courseFor(f.course)!.slug}`),
+  ];
+  return [...new Set(paths)].map((path) => ({ url: `${site.url}${path}` }));
 }

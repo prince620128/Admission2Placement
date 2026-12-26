@@ -250,7 +250,7 @@ export const programs: Program[] = [
     ],
     documents: [...idDocs, "Class 10 and 12 marksheets", "Graduation marksheets and degree", "Entrance scorecard, if used", "Work experience letter, for executive programmes"],
     costs: [
-      { label: "Online MBA", text: "Well-known universities are listed at about ₹1.5 lakh to ₹3 lakh in total for 2026. Confirm on the university's site." },
+      { label: "Online MBA", text: "Set by the university. Offers change through the year, so confirm the full figure on its own site." },
       { label: "Full-time MBA", text: "Differs widely. You get the full figure in your shortlist." },
       ourFee,
     ],

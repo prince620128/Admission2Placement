@@ -3,13 +3,15 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #17173a;
-  --color-ink-soft: #4a4c6b;
-  --color-stamp: #2a2a8c;
-  --color-stamp-dark: #1d1d66;
+  --color-ink: #14163a;
+  --color-ink-soft: #4b5068;
+  --color-stamp: #2b3fd0;
+  --color-stamp-dark: #1f2f9f;
   --color-board: #ffd21f;
-  --color-platform: #eef1f8;
-  --color-rule: #c9cfdd;
+  --color-board-soft: #fff6cf;
+  --color-platform: #eef2ff;
+  --color-panel: #dfe6ff;
+  --color-rule: #dde2ee;
   --color-field: #7d83a0;
   --color-school: #b62a6b;
   --color-engineering: #0f6fbf;
@@ -19,25 +21,34 @@
   --color-error: #b3161f;
   --color-done: #0a7355;
 
-  --font-sans: var(--font-anek), var(--font-anek-hi), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.45;
-  --text-base: 1.0625rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(20 22 58 / 0.05), 0 4px 14px rgb(20 22 58 / 0.07);
+  --shadow-pop: 0 12px 32px rgb(20 22 58 / 0.18);
+  --breakpoint-xs: 26rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
   --text-base--line-height: 1.6;
-  --text-lg: 1.25rem;
+  --text-lg: 1.125rem;
   --text-lg--line-height: 1.5;
-  --text-xl: 1.5rem;
-  --text-xl--line-height: 1.3;
-  --text-2xl: 2rem;
-  --text-2xl--line-height: 1.15;
-  --text-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
-  --text-3xl--line-height: 1.04;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl--line-height: 1.3;
+  --text-3xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
+  --text-3xl--line-height: 1.22;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 9rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -49,18 +60,14 @@
   }
   h1,
   h2 {
-    font-stretch: 118%;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   h3 {
-    font-stretch: 108%;
-    font-weight: 700;
+    font-weight: 600;
   }
   [lang="hi"] {
-    font-family: var(--font-anek-hi), sans-serif;
-    font-stretch: 100%;
     letter-spacing: 0;
   }
   p {
@@ -80,21 +87,26 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 72rem;
+  max-width: 81.25rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
 }
 
 @utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.5rem 1.375rem;
-  border-radius: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  gap: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
   background: var(--color-stamp);
   color: var(--color-white);
-  font-weight: 650;
+  font-weight: 600;
   text-align: center;
   &:hover {
     background: var(--color-stamp-dark);
@@ -109,12 +121,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.5rem 1.375rem;
-  border-radius: 0.375rem;
-  box-shadow: inset 0 0 0 2px var(--color-stamp);
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  gap: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  box-shadow: inset 0 0 0 1.5px var(--color-stamp);
   color: var(--color-stamp);
-  font-weight: 650;
+  font-weight: 600;
   text-align: center;
   &:hover {
     background: var(--color-platform);
@@ -137,14 +151,52 @@
   min-height: 3rem;
   padding: 0.5rem 0.875rem;
   border: 1.5px solid var(--color-field);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-md);
   background: var(--color-white);
   color: var(--color-ink);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   &[aria-invalid="true"] {
     border-color: var(--color-error);
     box-shadow: inset 0 0 0 1px var(--color-error);
   }
+}
+
+@utility card {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--color-platform);
+  color: var(--color-stamp-dark);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* Rows that scroll sideways on a phone. */
+@utility strip {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  & > * {
+    scroll-snap-align: start;
+  }
+}
+
+select.field {
+  padding-right: 2.25rem;
+  appearance: none;
+  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b3fd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
+  text-overflow: ellipsis;
 }
 
 /* The yellow platform board. Used only for "you are here". */
@@ -185,6 +237,17 @@
   to {
     stroke-dashoffset: 0;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Compare page: hide the rows where every university is the same. */
+.compare:has(#differences:checked) tr[data-same] {
+  display: none;
 }
 
 @media print {

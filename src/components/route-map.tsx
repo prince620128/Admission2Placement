@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { courseHref } from "@/data/catalog/course-href";
 import { edges, lines, mapState, startPoints, stations, type StartId, type StationId } from "@/data/routes";
 
 export function RouteMap() {
@@ -61,7 +62,7 @@ export function RouteMap() {
                   className="absolute top-1 left-0.5 size-5 rounded-full border-4 bg-white"
                   style={{ borderColor: lines[route.line].color }}
                 />
-                <Link href={`/programs/${route.to}`} className="link text-lg font-bold">
+                <Link href={courseHref(route.to)} className="link text-lg font-bold">
                   {station.name}
                 </Link>
                 <p className="max-w-prose text-ink-soft">{route.condition}</p>
@@ -118,7 +119,7 @@ function MapDrawing({ selected, animate }: { selected: StartId; animate: boolean
         const width = Math.max(st.name.length * 9.5 + 26, 88);
         return (
           <g key={id} opacity={on ? 1 : 0.55}>
-            <circle cx={st.x} cy={st.y} r={here ? 13 : 10} fill="#fff" stroke="#17173a" strokeWidth={here ? 6 : 4} />
+            <circle cx={st.x} cy={st.y} r={here ? 13 : 10} fill="#fff" stroke="#14163a" strokeWidth={here ? 6 : 4} />
             {here && (
               <rect
                 x={st.x - width / 2}
@@ -127,11 +128,11 @@ function MapDrawing({ selected, animate }: { selected: StartId; animate: boolean
                 height={50}
                 rx={4}
                 fill="#ffd21f"
-                stroke="#17173a"
+                stroke="#14163a"
                 strokeWidth={2}
               />
             )}
-            <text x={st.x} y={st.y - 54} textAnchor="middle" fontSize="14" fontWeight="500" fill="#17173a" lang="hi">
+            <text x={st.x} y={st.y - 54} textAnchor="middle" fontSize="14" fontWeight="500" fill="#14163a" lang="hi">
               {st.hi}
             </text>
             <text
@@ -140,7 +141,7 @@ function MapDrawing({ selected, animate }: { selected: StartId; animate: boolean
               textAnchor="middle"
               fontSize="18"
               fontWeight="700"
-              fill="#17173a"
+              fill="#14163a"
               stroke={here ? "none" : "#fff"}
               strokeWidth={here ? 0 : 5}
               paintOrder="stroke"

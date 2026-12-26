@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
+  async redirects() {
+    return [
+      { source: "/programs", destination: "/courses", permanent: true },
+      { source: "/programs/ug-degrees", destination: "/courses", permanent: true },
+      { source: "/programs/pg-degrees", destination: "/courses", permanent: true },
+      { source: "/programs/:slug", destination: "/courses/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
