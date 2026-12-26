@@ -13,7 +13,7 @@ import { feesFor, rupees } from "@/data/catalog/fees";
 import { getUniversity, modesOf, programmesFor, ugcSource, universities, type University } from "@/data/catalog/universities";
 
 const degrees = courses.filter((c) => c.degree);
-const per = { semester: "a semester", year: "a year", programme: "in total" };
+const per = { semester: "a semester", year: "a year", "first-year": "for the first year", programme: "in total" };
 
 type Row = { label: string; cells: { key: string; show: ReactNode }[] };
 

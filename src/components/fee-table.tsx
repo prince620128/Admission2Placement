@@ -4,11 +4,11 @@ import { rupees, type Fee } from "@/data/catalog/fees";
 import { getUniversity } from "@/data/catalog/universities";
 import { External } from "./page";
 
-const per = { semester: "per semester", year: "per year", programme: "for the full course" };
+const per = { semester: "per semester", year: "per year", "first-year": "for the first year", programme: "for the full course" };
 
 /** `by` picks the first column: the university on a course page, the course on a university page. */
 export function FeeTable({ fees, by }: { fees: Fee[]; by: "university" | "course" }) {
-  const rows = [...fees].sort((a, b) => (a.total ?? 0) - (b.total ?? 0));
+  const rows = [...fees].sort((a, b) => (a.total ?? 1e9) - (b.total ?? 1e9));
   return (
     <div className="card relative overflow-x-auto">
       <table className="w-full min-w-[36rem] text-left text-sm">

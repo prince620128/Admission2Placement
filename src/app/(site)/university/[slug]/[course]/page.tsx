@@ -73,7 +73,7 @@ export default async function UniversityCoursePage({ params }: PageProps<"/unive
                 </span>
                 <span className="flex items-center gap-1">
                   <Icon name="rupee" className="size-4" />
-                  {total ? `${rupees(total)} for the full course` : "Ask for the current fee"}
+                  {total ? `${rupees(total)} for the full course` : fees[0] ? `${rupees(fees[0].amount)} for the first year` : "Ask for the current fee"}
                 </span>
                 <ModeChips modes={modesOf(list)} />
               </p>

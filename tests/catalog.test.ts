@@ -36,6 +36,11 @@ test("every fee has an official source, a date and a listed course", () => {
     assert.ok(!f.source.includes("collegevidya"));
     assert.match(f.checkedOn, /^\d{1,2} \w+ \d{4}$/);
     assert.ok(!f.total || f.total >= f.amount);
+    // A first-year figure must never look like the price of the whole course.
+    assert.equal(f.per === "first-year", f.total === undefined, `${f.university} ${f.course}`);
+    const c = courseFor(f.course)!;
+    const years = Number(c.duration.match(/\d/)?.[0]);
+    if (f.per === "semester" && f.total) assert.ok(Math.abs(f.amount * years * 2 - f.total) <= 3000, `${f.university} ${f.course}: ${f.amount} x ${years * 2} is not ${f.total}`);
   }
 });
 
