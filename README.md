@@ -39,9 +39,9 @@ Phone, WhatsApp, email, address and registration number are in `src/config/site.
 
 ## Deploy to Cloudflare
 
-1. Set `NEXT_PUBLIC_SITE_URL` in `.env.production` to the public address.
-2. Run `npm run deploy`.
-3. In the Worker's settings, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as variables.
+1. Copy `.env.example` to `.env.production.local`. Fill in the same Supabase values, and set `NEXT_PUBLIC_SITE_URL` to the public address. This file wins over `.env.local` in a build.
+2. Run `npx wrangler login` once.
+3. Run `npm run deploy`. Run it again after any change to the settings.
 
 ## Checks
 

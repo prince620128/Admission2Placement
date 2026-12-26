@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "admission2placement",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are set in the Cloudflare dashboard. Keep them on each deploy.
+  // Settings come from .env.production.local at build time. Keep any that are added in the dashboard.
   "keep_vars": true
 }
