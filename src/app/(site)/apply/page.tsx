@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ApplyForm } from "@/components/apply-form";
+import { ApplyFromUrl } from "@/components/apply-from-url";
 import { PageHead } from "@/components/page";
-import { getStart, startPoints } from "@/data/routes";
 
 export const metadata: Metadata = {
   title: "Start your application",
@@ -9,23 +10,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/apply" },
 };
 
-export default async function ApplyPage({ searchParams }: PageProps<"/apply">) {
-  const query = await searchParams;
-  const course = typeof query.course === "string" ? query.course : undefined;
-  let from = typeof query.from === "string" ? getStart(query.from)?.id : undefined;
-  if (!from && course) {
-    // From a course page: choose the last exam only when a single one fits.
-    const fits = startPoints.filter((s) => s.open.some((o) => o.to === course));
-    if (fits.length === 1) from = fits[0].id;
-  }
-  const known = startPoints.some((s) => s.open.some((o) => o.to === course)) ? course : undefined;
+export default function ApplyPage() {
   return (
     <>
       <PageHead title="Start your application">
         <p>Four short steps, about three minutes. You do not need to upload anything now.</p>
       </PageHead>
       <div className="wrap">
-        <ApplyForm from={from} course={known} />
+        <Suspense fallback={<ApplyForm />}>
+          <ApplyFromUrl />
+        </Suspense>
       </div>
     </>
   );

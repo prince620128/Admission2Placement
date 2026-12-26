@@ -8,14 +8,15 @@ import { LeadForm } from "@/components/lead-form";
 import { Crumbs, External, SectionHead, Ticks } from "@/components/page";
 import { SectionTabs } from "@/components/section-tabs";
 import { Badge, ModeChips, UniversityCard } from "@/components/university-card";
-import { courseFor, getCourse } from "@/data/catalog/courses";
-import { fees, feesFor, rupees } from "@/data/catalog/fees";
-import { findUniversities, getUniversity, modesOf, programmesFor, ugcSource } from "@/data/catalog/universities";
+import { courses, getCourse } from "@/data/catalog/courses";
+import { feesFor, rupees } from "@/data/catalog/fees";
+import { findUniversities, getUniversity, modesOf, programmesFor, ugcSource, universities } from "@/data/catalog/universities";
 
-/** Built ahead for pages with a checked fee. The other thousand or so are made when someone opens them. */
+export const dynamicParams = false;
+
+/** All built ahead: making one on the server goes over the free Cloudflare limit. */
 export function generateStaticParams() {
-  const pairs = new Set(fees.map((f) => `${f.university} ${courseFor(f.course)!.slug}`));
-  return [...pairs].map((p) => p.split(" ")).map(([slug, course]) => ({ slug, course }));
+  return universities.flatMap((u) => courses.filter((c) => c.degree && programmesFor(u, c.degree).length).map((c) => ({ slug: u.slug, course: c.slug })));
 }
 
 async function load(params: PageProps<"/university/[slug]/[course]">["params"]) {
