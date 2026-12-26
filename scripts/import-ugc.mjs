@@ -68,6 +68,10 @@ const KEEP = new Set(["AI", "IT", "HR", "BA", "MA", "BBA", "MBA", "BCA", "MCA", 
 const title = (s) =>
   s.toLowerCase().replace(/[a-z][a-z']*/g, (w, i) => (KEEP.has(w.toUpperCase()) ? w.toUpperCase() : i && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
 
+// Spelling slips in UGC's own list.
+const SPELLING = { ADMINISTARTION: "ADMINISTRATION", ADMINSTRATION: "ADMINISTRATION", BACHEOR: "BACHELOR", BUSIESS: "BUSINESS", JOURANALISM: "JOURNALISM" };
+const spell = (s) => s.replace(/[a-z]+/gi, (w) => SPELLING[w.toUpperCase()] ?? w);
+
 const slug = (s) => s.toLowerCase().replace(/\(deemed[^)]*\)/g, "").replace(/['’`.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function specialisation(name) {
@@ -83,7 +87,8 @@ const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1
 const wanted = rows.filter((r) => r.length === 9 && r[1] === year && r[4] && !/^TEST /.test(r[4]));
 
 const out = new Map();
-for (const [, , , mode, rawName, type, state, programme, level] of wanted) {
+for (const [, , , mode, rawName, type, state, listed, level] of wanted) {
+  const programme = spell(listed);
   const key = `${rawName}|${state}`;
   if (!out.has(key)) {
     const name = NAMES[key] ?? rawName;
