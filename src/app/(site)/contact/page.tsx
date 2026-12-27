@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHead title="Talk to a counsellor">
+      <PageHead title="Talk to a counsellor" photo="counselling">
         <p>Choose how and when we contact you. We share your details with a college only to file an application you agreed to.</p>
       </PageHead>
       <div className="wrap grid gap-14 lg:grid-cols-[1.3fr_1fr]">

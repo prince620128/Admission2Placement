@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { site } from "@/config/site";
 import { Icon } from "./icon";
+import { Photo, type PhotoId } from "./photo";
 
 export type Crumb = { href: string; name: string };
 
@@ -33,13 +34,18 @@ export function Crumbs({ items, current }: { items: Crumb[]; current: string }) 
   );
 }
 
-export function PageHead({ title, crumbs, crumb, children }: { title: string; crumbs?: Crumb[]; crumb?: string; children?: ReactNode }) {
+export function PageHead({ title, crumbs, crumb, photo, children }: { title: string; crumbs?: Crumb[]; crumb?: string; photo?: PhotoId; children?: ReactNode }) {
   return (
     <div className="mb-10 bg-platform">
       <div className="wrap pt-5 pb-9 md:pb-12">
         <Crumbs items={crumbs ?? []} current={crumb ?? title} />
-        <h1 className="mt-4 max-w-[34ch] text-3xl">{title}</h1>
-        {children && <div className="mt-3 max-w-[72ch] text-ink-soft">{children}</div>}
+        <div className={photo && "grid items-center gap-x-14 gap-y-6 md:grid-cols-[1fr_20rem] lg:grid-cols-[1fr_26rem]"}>
+          <div>
+            <h1 className="mt-4 max-w-[34ch] text-3xl">{title}</h1>
+            {children && <div className="mt-3 max-w-[72ch] text-ink-soft">{children}</div>}
+          </div>
+          {photo && <Photo id={photo} first sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 20rem, 100vw" className="h-44 w-full rounded-lg md:h-52 lg:h-60" />}
+        </div>
       </div>
     </div>
   );

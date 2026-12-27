@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { CourseCards } from "@/components/course-explorer";
 import { PageHead } from "@/components/page";
+import { Photo } from "@/components/photo";
+import { photoFor } from "@/data/photos";
 import { courseCards } from "@/data/catalog/cards";
 
 export const metadata: Metadata = {
@@ -12,16 +14,19 @@ export const metadata: Metadata = {
 export default function CoursesPage() {
   return (
     <>
-      <PageHead title="All courses" crumb="Courses">
+      <PageHead title="All courses" crumb="Courses" photo="classroom">
         <p>Each page gives eligibility, subjects, fees, universities and the official place to check it.</p>
       </PageHead>
       <div className="wrap space-y-12">
         {courseCards.map((c) => (
           <section key={c.id} id={c.id}>
-            <h2 className="mb-5 flex flex-wrap items-center gap-3 text-2xl">
-              {c.name}
-              <span className="chip">{c.tagLine}</span>
-            </h2>
+            <div className="mb-5 flex items-center gap-4 md:gap-6">
+              <Photo id={photoFor[c.id]} sizes="11rem" className="h-20 w-28 shrink-0 rounded-md md:h-28 md:w-44" />
+              <div>
+                <h2 className="text-2xl">{c.name}</h2>
+                <p className="mt-1 text-ink-soft">{c.tagLine}</p>
+              </div>
+            </div>
             <CourseCards courses={c.courses} />
           </section>
         ))}

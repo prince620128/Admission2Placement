@@ -5,7 +5,9 @@ import { BoardTable } from "@/components/board-table";
 import { CourseExplorer } from "@/components/course-explorer";
 import { Icon, type IconId } from "@/components/icon";
 import { LeadForm } from "@/components/lead-form";
+import { LogoWall } from "@/components/logo-wall";
 import { External, Faqs, SectionHead } from "@/components/page";
+import { Photo } from "@/components/photo";
 import { Search } from "@/components/search";
 import { ToolTabs } from "@/components/tool-tabs";
 import { UniversityCard } from "@/components/university-card";
@@ -43,14 +45,14 @@ const steps = [
   { title: "Follow each step", text: "Use your application number to see where things stand." },
 ];
 
-const boardRows = ["mba", "mca", "bba", "bca", "bcom", "ma"].map((slug) => ({ ...courseCards.flatMap((c) => c.courses).find((c) => c.slug === slug)!, fee: feeRange(slug)?.min }));
+const boardRows = ["mba", "mca", "bba", "bca", "bcom"].map((slug) => ({ ...courseCards.flatMap((c) => c.courses).find((c) => c.slug === slug)!, fee: feeRange(slug)?.min }));
 const feesFrom = new Set(fees.map((f) => f.university)).size;
 
 export default function Home() {
   return (
     <>
       <section className="bg-platform">
-        <div className="wrap grid items-center gap-x-16 gap-y-10 *:min-w-0 pt-10 pb-28 md:pt-16 md:pb-32 lg:grid-cols-[1.12fr_1fr]">
+        <div className="wrap grid items-center gap-x-16 gap-y-10 *:min-w-0 pt-10 pb-28 md:pt-12 md:pb-30 lg:grid-cols-[1.12fr_1fr]">
           <div>
             <h1 className="max-w-[14ch] text-hero">Find a university that UGC recognises</h1>
             <p className="mt-5 max-w-[50ch] text-ink-soft md:text-lg">
@@ -69,7 +71,10 @@ export default function Home() {
               </ul>
             </div>
           </div>
-          <StationBoard />
+          <div className="space-y-5">
+            <Photo id="classroom" first sizes="(min-width: 64rem) 34rem, 100vw" className="h-48 w-full rounded-xl object-[50%_18%] md:h-52" />
+            <StationBoard />
+          </div>
         </div>
       </section>
 
@@ -97,6 +102,11 @@ export default function Home() {
       <section className="wrap band">
         <SectionHead title="Explore courses" text="From Class 10 to MBA, MTech and medical." href="/courses" link="All courses" />
         <CourseExplorer categories={courseCards} start="ug" />
+      </section>
+
+      <section className="wrap pb-16 md:pb-24">
+        <SectionHead title="Boards and universities you can choose" text="Open one to see its courses, rules and fees. A logo here helps you find the name. It does not mean a tie-up." />
+        <LogoWall />
       </section>
 
       <section className="band bg-mist">
@@ -139,12 +149,13 @@ export default function Home() {
       </section>
 
       <section className="wrap">
-        <div className="grid gap-8 rounded-xl bg-board-soft p-5 md:p-10 lg:grid-cols-[1fr_1.7fr] lg:gap-12 lg:p-12">
+        <div className="grid gap-8 rounded-xl bg-board-soft *:min-w-0 p-5 md:p-10 lg:grid-cols-[1fr_1.7fr] lg:gap-12 lg:p-12">
           <div>
             <h2 className="text-section">Did not clear 10th or 12th?</h2>
             <p className="mt-3 text-ink-soft">
               You do not have to start over. NIOS and BOSSE are both on the October 2026 member list of COBSE, the council of Indian school boards.
             </p>
+            <Photo id="exam" sizes="(min-width: 64rem) 24rem, 100vw" className="mt-6 h-52 w-full rounded-lg" />
             <Marksheet />
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/nios-vs-bosse" className="btn">
@@ -156,7 +167,7 @@ export default function Home() {
             </div>
           </div>
           <div className="card p-4 md:p-7">
-            <BoardTable rows={5} />
+            <BoardTable rows={7} />
           </div>
         </div>
       </section>
@@ -268,7 +279,7 @@ function StationBoard() {
 
 function Marksheet() {
   return (
-    <div className="mt-6 rounded-lg bg-white p-4 shadow-card">
+    <div className="mt-5 rounded-lg bg-white p-4 shadow-card max-[22rem]:p-3">
       <p className="text-sm font-semibold">Class 12 marksheet</p>
       <p className="text-xs text-ink-soft">An example, not a real student</p>
       <ul className="mt-3 text-sm">
@@ -277,7 +288,7 @@ function Marksheet() {
           ["Economics", "48", true],
           ["Accountancy", "21", false],
         ].map(([subject, marks, keep]) => (
-          <li key={String(subject)} className="flex items-center gap-3 border-t border-rule py-2.5">
+          <li key={String(subject)} className="flex items-center gap-2 border-t border-rule py-2.5 sm:gap-3">
             <span className="flex-1">{subject}</span>
             <span className="tabular-nums">{marks}</span>
             <span className={`chip w-24 justify-center ${keep ? "bg-done text-white" : "bg-board text-ink"}`}>{keep ? "Keep marks" : "Take again"}</span>

@@ -1,11 +1,12 @@
 "use client";
 
+import type { CategoryId } from "@/data/catalog/courses";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Icon, type IconId } from "./icon";
 
 export type CourseCard = { slug: string; name: string; fullName: string; icon: IconId; duration: string; count: number; code?: string };
-export type ExplorerCategory = { id: string; name: string; tagLine: string; courses: CourseCard[] };
+export type ExplorerCategory = { id: CategoryId; name: string; tagLine: string; courses: CourseCard[] };
 
 export function CourseCards({ courses, children }: { courses: CourseCard[]; children?: ReactNode }) {
   return (

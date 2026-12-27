@@ -91,7 +91,7 @@ export function CompareView({ search = "" }: { search?: string }) {
                   {chosen.map((u) => (
                     <th key={u.slug} scope="col" className="border-l border-rule p-3 font-semibold md:p-4">
                       <span className="flex items-start justify-between gap-2">
-                        <Badge name={u.name} type={u.type} />
+                        <Badge university={u} />
                         <Link href={without(u.slug)} aria-label={`Remove ${u.name}`} className="no-print -mt-2 -mr-2 grid size-11 place-items-center rounded-md hover:bg-platform">
                           <Icon name="close" className="size-4" />
                         </Link>

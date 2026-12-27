@@ -101,6 +101,9 @@ export function Footer() {
             we do not issue certificates. University and course details come from the <External href={ugcSource.url}>UGC list for {ugcSource.year}</External>,
             read on {ugcSource.checkedOn}. A listing is not a tie-up. Lists change, so check the official site before you pay.
           </p>
+          <p className="max-w-[110ch]">
+            Logos belong to their owners and only help you recognise a name. Photos are from Unsplash and do not show our students or office.
+          </p>
           <p>
             © {new Date().getFullYear()} {site.legalName || site.name}
             {site.registration && `. Registration ${site.registration}`}

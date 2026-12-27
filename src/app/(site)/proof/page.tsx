@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead } from "@/components/page";
+import { External, PageHead } from "@/components/page";
 import { StatusHistory } from "@/components/status-history";
+import { logoFor } from "@/data/catalog/logos";
 import { getPublicStore } from "@/lib/store";
 import type { StoryRow } from "@/lib/store/types";
 
@@ -20,6 +21,12 @@ const promises = [
   { step: "When you pay a board or college", gives: "The payment goes to it directly, and it gives you the receipt" },
   { step: "When the form is submitted", gives: "A copy of the form and the board's or college's reference number" },
   { step: "When admission is confirmed", gives: "The official confirmation, which you can check with the institution" },
+];
+
+const sources = [
+  { slug: "nios", name: "NIOS", url: "https://www.nios.ac.in/", where: "NIOS website" },
+  { slug: "bosse", name: "BOSSE", url: "https://bosse.ac.in/", where: "BOSSE website" },
+  { slug: "indira-gandhi-national-open-university-ignou", name: "IGNOU", url: "https://www.ignou.ac.in/", where: "IGNOU website" },
 ];
 
 async function loadStories(): Promise<StoryRow[]> {
@@ -49,6 +56,23 @@ export default async function ProofPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="wrap mt-16">
+        <h2 className="text-2xl">Check it with the institution, not with us</h2>
+        <p className="mt-3 max-w-prose">Keep the reference number from your form. Use it on the official website or ask the institution directly.</p>
+        <ul className="mt-7 grid gap-4 md:grid-cols-3">
+          {sources.map((s) => (
+            <li key={s.slug} className="card flex items-center gap-4 p-5">
+              <img src={logoFor(s.slug)} alt="" width={72} height={72} loading="lazy" decoding="async" className="size-18 shrink-0 object-contain" />
+              <div>
+                <h3 className="text-lg">{s.name}</h3>
+                <External href={s.url}>{s.where}</External>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-ink-soft">We are not part of any of these institutions and have no tie-up with them.</p>
       </section>
 
       <section className="mt-20 bg-platform py-16">

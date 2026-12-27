@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { courseFor } from "@/data/catalog/courses";
 import { feesFor, rupees } from "@/data/catalog/fees";
+import { logoFor, wideLogoFor } from "@/data/catalog/logos";
 import { initials, modesOf, programmesFor, type University } from "@/data/catalog/universities";
 import { CompareButton } from "./compare";
 import { Icon } from "./icon";
 
 const modeName = { online: "Online", distance: "Distance" };
 
-const badgeSize = { small: "size-12 text-xs", large: "size-18 text-lg md:size-22 md:text-xl" };
+const badgeSize = { small: "size-14 text-sm", large: "size-22 text-xl md:size-26 md:text-2xl" };
+
+const logoSize = { small: "size-14", large: "size-22 md:size-26" };
 
 /** The badge colour says what kind of university it is. The words beside it say the same. */
 const badgeColor: Record<string, string> = {
@@ -18,7 +21,16 @@ const badgeColor: Record<string, string> = {
   "Private university": "bg-stamp text-white",
 };
 
-export function Badge({ name, type, size = "small" }: { name: string; type: string; size?: keyof typeof badgeSize }) {
+/** The university's own logo, or its initials when we do not have the logo. The name always stands beside it. */
+export function Badge({ university: { slug, name, type }, size = "small" }: { university: Pick<University, "slug" | "name" | "type">; size?: keyof typeof badgeSize }) {
+  const wide = size === "large" ? wideLogoFor(slug) : undefined;
+  const logo = wide ?? logoFor(slug);
+  if (logo)
+    return (
+      <span className={`flex shrink-0 items-center justify-center rounded-md border border-panel bg-white ${wide ? "h-22 max-w-72 px-4 md:h-26" : `p-1.5 ${logoSize[size]}`}`}>
+        <img src={logo} alt="" loading={size === "large" ? "eager" : "lazy"} decoding="async" className={wide ? "max-h-14 max-w-full object-contain md:max-h-18" : "size-full min-h-0 object-contain"} />
+      </span>
+    );
   const short = initials(name);
   return (
     <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-md font-bold ${badgeColor[type]} ${badgeSize[size]}`}>
@@ -48,7 +60,7 @@ export function UniversityCard({ university: u, course }: { university: Universi
   return (
     <li className="card card-link relative flex flex-col p-5">
       <div className="flex gap-3.5">
-        <Badge name={u.name} type={u.type} />
+        <Badge university={u} />
         <div className="min-w-0">
           <h3 className="text-base leading-snug">
             <Link href={href} className="after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
@@ -64,7 +76,7 @@ export function UniversityCard({ university: u, course }: { university: Universi
         {degree && <span className="chip bg-board-soft text-ink">{degree.name}</span>}
         <ModeChips modes={modesOf(list)} />
       </p>
-      <dl className="mt-auto grid grid-cols-2 divide-x divide-rule rounded-md bg-mist py-3">
+      <dl className="mt-auto grid grid-cols-2 divide-x divide-rule rounded-md bg-mist py-3 lg:max-xl:grid-cols-[auto_1fr] lg:max-xl:*:px-2.5">
         {facts.map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse px-3.5">
             <dt className="text-xs text-ink-soft">{label}</dt>

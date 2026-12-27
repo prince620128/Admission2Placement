@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function RouteMapPage() {
   return (
     <>
-      <PageHead title="See every route from Class 10 to MBA" crumb="Route map">
+      <PageHead title="See every route from Class 10 to MBA" crumb="Route map" photo="students">
         <p>Choose the last exam you gave. The routes open to you light up.</p>
       </PageHead>
       <div className="wrap">

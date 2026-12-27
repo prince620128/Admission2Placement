@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function BoardsPage() {
   return (
     <>
-      <PageHead title="NIOS or BOSSE for 10th and 12th">
+      <PageHead title="NIOS or BOSSE for 10th and 12th" photo="exam">
         <p>Both let you finish school after failing or leaving. The right one depends on your age, your old marks and where you want to study next.</p>
       </PageHead>
       <div className="wrap">

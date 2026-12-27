@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function SuggestPage() {
   return (
     <>
-      <PageHead title="Find a university that fits you" crumb="Find my university">
+      <PageHead title="Find a university that fits you" crumb="Find my university" photo="laptop">
         <p>Five short questions. No phone number needed.</p>
       </PageHead>
       <div className="wrap">

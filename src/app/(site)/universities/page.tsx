@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function UniversitiesPage() {
   return (
     <>
-      <PageHead title="Universities">
+      <PageHead title="Universities" photo="campus">
         <p>
           Online and distance courses that UGC recognises for {ugcSource.year}. <External href={ugcSource.url}>Source: UGC</External>, read on{" "}
           {ugcSource.checkedOn}. A listing here is not a tie-up.
