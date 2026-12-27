@@ -9,8 +9,16 @@ const OFFLINE = "/offline.html";
 const PRIVATE = /^\/(admin|apply|track|contact)(\/|$)/;
 const LASTING = /^\/(_next\/static|logos|photos|app)\//;
 
+/** Cloudflare redirects .html addresses, and a browser refuses a redirected answer for a page. So a clean copy is saved. */
+async function saveOffline() {
+  const response = await fetch(OFFLINE, { cache: "reload" });
+  if (!response.ok) throw new Error(`Offline page: ${response.status}`);
+  const copy = new Response(await response.text(), { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  await (await caches.open(PAGES)).put(OFFLINE, copy);
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(PAGES).then((c) => c.addAll([OFFLINE])).then(() => self.skipWaiting()));
+  event.waitUntil(saveOffline().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
