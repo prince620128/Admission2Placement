@@ -33,7 +33,11 @@ export const ugcSource = {
   checkedOn: "27 December 2026",
 };
 
-export const universities = raw.universities as University[];
+/** UGC leaves the level of some courses blank. The name of the degree gives it. */
+export const universities = (raw.universities as University[]).map((u) => ({
+  ...u,
+  programmes: u.programmes.map((p) => ({ ...p, level: p.level || (/^master/i.test(p.name) ? "PG" : "UG") })),
+})) as University[];
 
 const bySlug = new Map(universities.map((u) => [u.slug, u]));
 export const getUniversity = (slug: string) => bySlug.get(slug);

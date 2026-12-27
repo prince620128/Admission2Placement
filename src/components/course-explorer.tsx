@@ -8,33 +8,30 @@ import { Icon, type IconId } from "./icon";
 export type CourseCard = { slug: string; name: string; fullName: string; icon: IconId; duration: string; count: number; code?: string };
 export type ExplorerCategory = { id: CategoryId; name: string; tagLine: string; courses: CourseCard[] };
 
+const card = "relative flex flex-col items-center rounded-lg border pt-8 text-center";
+const strip = "relative z-1 mt-auto flex min-h-11 w-full items-center justify-center gap-1 rounded-b-[calc(var(--radius-lg)-1px)] px-2 text-xs font-semibold text-white md:text-sm";
+
+/** Centred cards: how long it takes on the top edge, and how many universities offer it along the bottom. */
 export function CourseCards({ courses, children }: { courses: CourseCard[]; children?: ReactNode }) {
   return (
-    <ul className={`grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 ${children ? "" : "xl:grid-cols-4"}`}>
+    <ul className={`grid grid-cols-2 gap-x-3 gap-y-7 pt-3.5 md:grid-cols-3 md:gap-x-5 ${children ? "" : "xl:grid-cols-4"}`}>
       {courses.map((c) => (
-        <li key={c.slug} className="card card-link relative flex flex-col p-4 md:p-5">
-          <span className="tile">
-            <Icon name={c.icon} className="size-6" />
-          </span>
-          <h3 className="mt-4 text-lg leading-snug">
+        <li key={c.slug} className={`${card} card-link border-rule bg-white shadow-card`}>
+          <span className="chip absolute top-0 -translate-y-1/2 bg-board whitespace-nowrap text-ink">{c.duration}</span>
+          <Icon name={c.icon} className="size-9 text-stamp" />
+          <h3 className="mt-3 px-3 text-lg leading-snug">
             <Link href={`/courses/${c.slug}`} className="after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
               {c.name}
             </Link>
           </h3>
-          <p className="mt-0.5 mb-3 text-xs text-ink-soft md:text-sm">
-            {c.fullName}
-            <span className="mt-1.5 flex items-start gap-1 text-xs">
-              <Icon name="clock" className="mt-0.5 size-3.5" />
-              {c.duration}
-            </span>
-          </p>
+          <p className="mt-0.5 mb-5 px-3 text-xs text-balance text-ink-soft md:text-sm">{c.fullName}</p>
           {c.code ? (
-            <Link href={`/universities?course=${c.code}`} className="relative z-1 mt-auto flex min-h-11 items-center justify-between gap-1 border-t border-rule pt-1 text-xs font-semibold text-stamp hover:underline md:text-sm">
+            <Link href={`/universities?course=${c.code}`} className={`${strip} bg-stamp hover:bg-stamp-dark`}>
               {c.count} universities
               <Icon name="right" className="size-4" />
             </Link>
           ) : (
-            <span aria-hidden="true" className="mt-auto flex min-h-11 items-center justify-between gap-1 border-t border-rule pt-1 text-xs font-semibold text-stamp md:text-sm">
+            <span aria-hidden="true" className={`${strip} bg-stamp`}>
               See the route
               <Icon name="right" className="size-4" />
             </span>
@@ -50,18 +47,18 @@ export function CourseExplorer({ categories, start }: { categories: ExplorerCate
   const [active, setActive] = useState(start);
   const shown = categories.find((c) => c.id === active)!;
   return (
-    <div className="grid gap-5 lg:grid-cols-[15rem_1fr] lg:gap-8">
-      <ul className="strip -mx-5 scroll-px-5 px-5 pb-1 max-lg:gap-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:flex-col lg:gap-2 lg:px-0">
+    <div className="grid gap-5 *:min-w-0 lg:grid-cols-[17rem_1fr] lg:gap-10">
+      <ul className="strip -mx-5 scroll-px-5 px-5 pb-1 max-lg:gap-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:mt-3.5 lg:flex-col lg:gap-1 lg:self-start lg:rounded-lg lg:border lg:border-rule lg:p-3 lg:shadow-card">
         {categories.map((c) => (
           <li key={c.id} className="shrink-0">
             <button
               type="button"
               aria-pressed={c.id === active}
               onClick={() => setActive(c.id)}
-              className="w-full rounded-md border border-rule bg-white px-4 py-2.5 text-left hover:border-stamp aria-pressed:border-stamp aria-pressed:bg-stamp aria-pressed:text-white"
+              className="group w-full rounded-md border border-rule bg-white px-4 py-3 text-left hover:border-stamp aria-pressed:border-stamp aria-pressed:bg-stamp aria-pressed:text-white lg:border-transparent"
             >
-              <span className="block text-sm font-semibold">{c.name}</span>
-              <span className="block text-xs opacity-80">{c.tagLine}</span>
+              <span className="block font-medium whitespace-nowrap lg:text-lg">{c.name}</span>
+              <span className="chip mt-1 whitespace-nowrap group-aria-pressed:bg-white">{c.tagLine}</span>
             </button>
           </li>
         ))}
@@ -75,18 +72,20 @@ export function CourseExplorer({ categories, start }: { categories: ExplorerCate
 
 /** Fills the last place in the grid for people who cannot choose from names alone. */
 function Unsure({ degrees }: { degrees: boolean }) {
-  const [href, text] = degrees ? ["/suggest", "Answer five questions and get a list that fits."] : ["/route-map", "See what is open to you after your last exam."];
+  const [href, text, link] = degrees ? ["/suggest", "Answer five questions and get a list that fits.", "Help me choose"] : ["/route-map", "See what is open to you after your last exam.", "See my route"];
   return (
-    <li className="relative flex flex-col rounded-lg bg-stamp p-4 text-white hover:bg-stamp-dark max-md:odd:col-span-2 md:p-5">
-      <span className="tile bg-white/15 text-white">
-        <Icon name={degrees ? "spark" : "route"} className="size-6" />
-      </span>
-      <h3 className="mt-4 text-lg leading-snug">
+    <li className={`${card} card-link border-board bg-board-soft max-md:odd:col-span-2`}>
+      <Icon name={degrees ? "spark" : "route"} className="size-9 text-done" />
+      <h3 className="mt-3 px-3 text-lg leading-snug">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-lg">
           Not sure which?
         </Link>
       </h3>
-      <p className="mt-0.5 text-xs text-white/90 md:text-sm">{text}</p>
+      <p className="mt-0.5 mb-5 px-3 text-xs text-balance text-ink-soft md:text-sm">{text}</p>
+      <span aria-hidden="true" className={`${strip} bg-done`}>
+        {link}
+        <Icon name="right" className="size-4" />
+      </span>
     </li>
   );
 }

@@ -12,7 +12,8 @@ export const courseCards: ExplorerCategory[] = categories.map(({ id, name, tagLi
     name: c.name,
     fullName: c.fullName,
     icon: c.icon,
-    duration: c.duration,
+    // The first part is enough on a card. The course page has the rest.
+    duration: c.duration.split(",")[0],
     code: c.degree,
     count: c.degree ? findUniversities({ course: c.degree }).length : 0,
   })),

@@ -59,14 +59,21 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
           Filters{active > 0 && ` (${active})`}
           <Icon name="down" />
         </label>
-        <h2 className="hidden text-lg lg:block">Filters</h2>
+        <div className="hidden items-center justify-between lg:flex">
+          <h2 className="text-lg">Filters</h2>
+          {active > 0 && (
+            <Link href="/universities" className="py-1 text-sm font-medium text-stamp hover:underline">
+              Clear filters
+            </Link>
+          )}
+        </div>
         <Form
           key={search}
           action="/universities"
           onSubmit={() => {
             if (toggle.current) toggle.current.checked = false;
           }}
-          className="mt-4 hidden space-y-4 peer-checked:block lg:block [&_label]:text-sm [&_label]:font-medium"
+          className="mt-4 hidden space-y-4 peer-checked:block lg:mt-3 lg:block lg:space-y-3 lg:[&_.field]:min-h-10.5 lg:[&_.field]:py-1.5 [&_label]:text-sm [&_label]:font-medium"
         >
           <label className="block">
             University name
@@ -87,7 +94,7 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
             Show universities
           </button>
           {active > 0 && (
-            <Link href="/universities" className="flex min-h-11 items-center justify-center text-sm font-medium text-stamp hover:underline">
+            <Link href="/universities" className="flex min-h-11 items-center justify-center text-sm font-medium text-stamp hover:underline lg:hidden">
               Clear filters
             </Link>
           )}

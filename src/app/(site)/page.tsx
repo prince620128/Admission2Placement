@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { BoardTable } from "@/components/board-table";
 import { CourseExplorer } from "@/components/course-explorer";
+import { HomeSlides } from "@/components/home-slides";
 import { Icon, type IconId } from "@/components/icon";
 import { LeadForm } from "@/components/lead-form";
 import { LogoWall } from "@/components/logo-wall";
@@ -12,7 +12,7 @@ import { Search } from "@/components/search";
 import { ToolTabs } from "@/components/tool-tabs";
 import { UniversityCard } from "@/components/university-card";
 import { courseCards } from "@/data/catalog/cards";
-import { feeRange, fees, rupees } from "@/data/catalog/fees";
+import { fees } from "@/data/catalog/fees";
 import { getUniversity, programmeCount, ugcSource, universities } from "@/data/catalog/universities";
 import { siteFaqs } from "@/data/faqs";
 import { checks, redFlags } from "@/data/verify";
@@ -32,10 +32,10 @@ const featured = [
 ].flatMap((slug) => getUniversity(slug) ?? []);
 
 const starts: { href: string; icon: IconId; title: string; text: string }[] = [
-  { href: "/pass-planner", icon: "school", title: "10th or 12th not cleared", text: "Enter your marks and see which subjects you can keep." },
-  { href: "/courses#ug", icon: "certificate", title: "12th done", text: "BBA, BCA, BCom, BA and BSc, or engineering and medical." },
-  { href: "/courses#pg", icon: "briefcase", title: "Graduate", text: "MBA, MCA, MA and more, also while you work." },
-  { href: "/track", icon: "ticket", title: "Already applied", text: "See each step and its date with your application number." },
+  { href: "/pass-planner", icon: "school", title: "10th or 12th not cleared", text: "See which subjects you can keep." },
+  { href: "/courses#ug", icon: "certificate", title: "12th done", text: "BBA, BCA, BCom, BTech and more." },
+  { href: "/courses#pg", icon: "briefcase", title: "Graduate", text: "MBA, MCA and more, while you work." },
+  { href: "/track", icon: "ticket", title: "Already applied", text: "See each step and its date." },
 ];
 
 const steps = [
@@ -45,54 +45,49 @@ const steps = [
   { title: "Follow each step", text: "Use your application number to see where things stand." },
 ];
 
-const boardRows = ["mba", "mca", "bba", "bca", "bcom"].map((slug) => ({ ...courseCards.flatMap((c) => c.courses).find((c) => c.slug === slug)!, fee: feeRange(slug)?.min }));
 const feesFrom = new Set(fees.map((f) => f.university)).size;
 
 export default function Home() {
   return (
     <>
-      <section className="bg-platform">
-        <div className="wrap grid items-center gap-x-16 gap-y-10 *:min-w-0 pt-10 pb-28 md:pt-12 md:pb-30 lg:grid-cols-[1.12fr_1fr]">
-          <div>
-            <h1 className="max-w-[14ch] text-hero">Find a university that UGC recognises</h1>
-            <p className="mt-5 max-w-[50ch] text-ink-soft md:text-lg">
-              Search every online and distance course on UGC&apos;s official list for <span className="whitespace-nowrap">{ugcSource.year}</span>. {universities.length} universities, {programmeCount.toLocaleString("en-IN")} courses.
-            </p>
-            <div className="mt-7 max-w-xl">
-              <Search large />
-              <ul aria-label="Examples" className="mt-4 flex flex-wrap gap-2">
-                {[["/universities?course=mba&mode=online&max=200000", "Online MBA under 2 lakh"], ["/pass-planner?class=12", "Failed 12th"], ["/universities?course=bca&sort=fee", "BCA, lowest fee first"], ["/fake-universities", "Fake universities"]].map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className="inline-flex min-h-10 items-center rounded-full border border-panel bg-white px-4 text-sm font-medium hover:border-stamp hover:text-stamp">
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="space-y-5">
-            <Photo id="classroom" first sizes="(min-width: 64rem) 34rem, 100vw" className="h-48 w-full rounded-xl object-[50%_18%] md:h-52" />
-            <StationBoard />
-          </div>
-        </div>
-      </section>
+      <HomeSlides />
 
-      <section aria-labelledby="start" className="wrap relative -mt-18">
-        <h2 id="start" className="sr-only">
-          Start from where you are
-        </h2>
-        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+      <section className="wrap pt-5 md:pt-8">
+        <div className="flex items-center justify-between gap-10">
+          <div>
+            <h1 className="text-section text-stamp">Find a university that UGC recognises</h1>
+            <p className="mt-2 max-w-[70ch]">
+              {universities.length} universities and {programmeCount.toLocaleString("en-IN")} online and distance courses, all on UGC&apos;s official list for <span className="whitespace-nowrap">{ugcSource.year}</span>.
+            </p>
+          </div>
+          <Link href="/universities" className="btn min-h-12 shrink-0 px-7 max-lg:hidden md:text-base">
+            See all universities
+          </Link>
+        </div>
+        <div className="mt-6">
+          <Search large />
+          <ul aria-label="Examples" className="mt-4 flex flex-wrap gap-2">
+            {[["/universities?course=mba&mode=online&max=200000", "Online MBA under 2 lakh"], ["/pass-planner?class=12", "Failed 12th"], ["/universities?course=bca&sort=fee", "BCA, lowest fee first"], ["/fake-universities", "Fake universities"]].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="inline-flex min-h-10 items-center rounded-full border border-panel bg-white px-4 text-sm font-medium hover:border-stamp hover:text-stamp">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <h2 className="sr-only">Start from where you are</h2>
+        <ul className="mt-9 grid gap-x-6 gap-y-5 sm:grid-cols-2 md:mt-12 xl:grid-cols-4">
           {starts.map((s) => (
-            <li key={s.href} className="card card-link relative flex gap-4 p-4 md:p-5 lg:flex-col">
-              <span className="tile">
-                <Icon name={s.icon} className="size-6" />
+            <li key={s.href} className="group relative flex items-center gap-4">
+              <span className="grid size-15 shrink-0 place-items-center rounded-full border-2 border-board bg-platform text-stamp group-hover:border-stamp group-hover:bg-stamp group-hover:text-white">
+                <Icon name={s.icon} className="size-7" />
               </span>
-              <span className="min-w-0 flex-1">
-                <Link href={s.href} className="font-semibold after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
+              <span className="min-w-0">
+                <Link href={s.href} className="font-semibold after:absolute after:inset-0 after:rounded-lg group-hover:text-stamp">
                   {s.title}
                 </Link>
-                <span className="mt-1 block text-sm text-ink-soft">{s.text}</span>
+                <span className="block text-sm text-ink-soft">{s.text}</span>
               </span>
             </li>
           ))}
@@ -236,44 +231,6 @@ export default function Home() {
         </div>
       </section>
     </>
-  );
-}
-
-/** The courses people ask for most, laid out like the board at a railway station. */
-function StationBoard() {
-  const columns = "grid grid-cols-[1fr_5.5rem_5.5rem] items-baseline gap-x-2 sm:grid-cols-[1fr_7rem_7rem]";
-  return (
-    <div className="rounded-xl bg-ink p-5 text-white shadow-pop md:p-7">
-      <p aria-hidden="true" className={`${columns} border-b-2 border-board/70 pb-3 text-xs text-white/85`}>
-        <span>Course</span>
-        <span className="text-right">Universities</span>
-        <span className="text-right">Full fee from</span>
-      </p>
-      <ul>
-        {boardRows.map((c, i) => (
-          <li key={c.slug} style={{ "--row": i } as CSSProperties} className="border-b border-white/12">
-            <Link href={`/universities?course=${c.code}`} className={`${columns} -mx-2 rounded-sm px-2 py-2.5 hover:bg-white/10 focus-visible:outline-board md:py-3`}>
-              <span className="text-lg font-semibold md:text-xl">{c.name}</span>
-              <span className="flap text-right text-lg font-semibold text-board tabular-nums md:text-xl">
-                {c.count}
-                <span className="sr-only"> universities</span>
-              </span>
-              <span className="flap text-right text-base font-medium tabular-nums md:text-lg">
-                {c.fee ? (
-                  <>
-                    <span className="sr-only">, full fee from </span>
-                    {rupees(c.fee)}
-                  </>
-                ) : (
-                  "Ask"
-                )}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-xs text-white/75">Fee: the lowest full-course fee among the {feesFrom} universities whose official pages we have read. Exam and registration charges can be extra.</p>
-    </div>
   );
 }
 

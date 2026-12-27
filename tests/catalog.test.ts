@@ -56,6 +56,10 @@ test("universities are unique, complete and not on UGC's fake list", () => {
   }
 });
 
+test("every course of a university is UG or PG, also where UGC left it blank", () => {
+  for (const u of universities) for (const p of u.programmes) assert.match(p.level, /^(UG|PG)$/, `${u.name}: ${p.name}`);
+});
+
 test("UGC's fake list is complete", () => {
   assert.equal(fakeUniversities.flatMap((s) => s.names).length, 32);
 });
