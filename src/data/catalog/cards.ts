@@ -1,4 +1,5 @@
 import type { ExplorerCategory } from "../../components/course-explorer.tsx";
+import { photoFor } from "../photos.ts";
 import { categories, coursesIn } from "./courses.ts";
 import { findUniversities } from "./universities.ts";
 
@@ -11,7 +12,7 @@ export const courseCards: ExplorerCategory[] = categories.map(({ id, name, tagLi
     slug: c.slug,
     name: c.name,
     fullName: c.fullName,
-    icon: c.icon,
+    photo: photoFor[c.slug],
     // The first part is enough on a card. The course page has the rest.
     duration: c.duration.split(",")[0],
     code: c.degree,

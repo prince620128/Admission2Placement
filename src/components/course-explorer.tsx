@@ -3,28 +3,31 @@
 import type { CategoryId } from "@/data/catalog/courses";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Icon, type IconId } from "./icon";
+import { Icon } from "./icon";
+import { Photo, type PhotoId } from "./photo";
 
-export type CourseCard = { slug: string; name: string; fullName: string; icon: IconId; duration: string; count: number; code?: string };
+export type CourseCard = { slug: string; name: string; fullName: string; photo: PhotoId; duration: string; count: number; code?: string };
 export type ExplorerCategory = { id: CategoryId; name: string; tagLine: string; courses: CourseCard[] };
 
-const card = "relative flex flex-col items-center rounded-lg border pt-8 text-center";
-const strip = "relative z-1 mt-auto flex min-h-11 w-full items-center justify-center gap-1 rounded-b-[calc(var(--radius-lg)-1px)] px-2 text-xs font-semibold text-white md:text-sm";
+const card = "relative flex flex-col items-center rounded-lg border text-center";
+const picture = "aspect-3/2 w-full rounded-t-[calc(var(--radius-lg)-1px)] bg-platform";
+const pictureSizes = "(min-width: 48rem) 19rem, 46vw";
+const strip = "relative z-1 flex min-h-11 w-full items-center justify-center gap-1 rounded-b-[calc(var(--radius-lg)-1px)] px-2 text-xs font-semibold text-white md:text-sm";
 
-/** Centred cards: how long it takes on the top edge, and how many universities offer it along the bottom. */
+/** Centred cards: a photo of the subject, how long it takes, and how many universities offer it along the bottom. */
 export function CourseCards({ courses, children }: { courses: CourseCard[]; children?: ReactNode }) {
   return (
-    <ul className={`grid grid-cols-2 gap-x-3 gap-y-7 pt-3.5 md:grid-cols-3 md:gap-x-5 ${children ? "" : "xl:grid-cols-4"}`}>
+    <ul className={`grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 ${children ? "" : "xl:grid-cols-4"}`}>
       {courses.map((c) => (
         <li key={c.slug} className={`${card} card-link border-rule bg-white shadow-card`}>
-          <span className="chip absolute top-0 -translate-y-1/2 bg-board whitespace-nowrap text-ink">{c.duration}</span>
-          <Icon name={c.icon} className="size-9 text-stamp" />
-          <h3 className="mt-3 px-3 text-lg leading-snug">
+          <Photo id={c.photo} alt="" sizes={pictureSizes} className={picture} />
+          <h3 className="mt-4 px-3 text-lg leading-snug">
             <Link href={`/courses/${c.slug}`} className="after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
               {c.name}
             </Link>
           </h3>
-          <p className="mt-0.5 mb-5 px-3 text-xs text-balance text-ink-soft md:text-sm">{c.fullName}</p>
+          <p className="mt-0.5 mb-3 px-3 text-xs text-balance text-ink-soft md:text-sm">{c.fullName}</p>
+          <span className="chip mx-2 mt-auto mb-4 bg-board text-ink">{c.duration}</span>
           {c.code ? (
             <Link href={`/universities?course=${c.code}`} className={`${strip} bg-stamp hover:bg-stamp-dark`}>
               {c.count} universities
@@ -48,7 +51,7 @@ export function CourseExplorer({ categories, start }: { categories: ExplorerCate
   const shown = categories.find((c) => c.id === active)!;
   return (
     <div className="grid gap-5 *:min-w-0 lg:grid-cols-[17rem_1fr] lg:gap-10">
-      <ul className="strip -mx-5 scroll-px-5 px-5 pb-1 max-lg:gap-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:mt-3.5 lg:flex-col lg:gap-1 lg:self-start lg:rounded-lg lg:border lg:border-rule lg:p-3 lg:shadow-card">
+      <ul className="strip -mx-5 scroll-px-5 px-5 pb-1 max-lg:gap-2 sm:-mx-10 sm:scroll-px-10 sm:px-10 lg:mx-0 lg:flex-col lg:gap-1 lg:self-start lg:rounded-lg lg:border lg:border-rule lg:p-3 lg:shadow-card">
         {categories.map((c) => (
           <li key={c.id} className="shrink-0">
             <button
@@ -75,14 +78,14 @@ function Unsure({ degrees }: { degrees: boolean }) {
   const [href, text, link] = degrees ? ["/suggest", "Answer five questions and get a list that fits.", "Help me choose"] : ["/route-map", "See what is open to you after your last exam.", "See my route"];
   return (
     <li className={`${card} card-link border-board bg-board-soft max-md:odd:col-span-2`}>
-      <Icon name={degrees ? "spark" : "route"} className="size-9 text-done" />
-      <h3 className="mt-3 px-3 text-lg leading-snug">
+      <Photo id="counselling" alt="" sizes={pictureSizes} className={picture} />
+      <h3 className="mt-4 px-3 text-lg leading-snug">
         <Link href={href} className="after:absolute after:inset-0 after:rounded-lg">
           Not sure which?
         </Link>
       </h3>
       <p className="mt-0.5 mb-5 px-3 text-xs text-balance text-ink-soft md:text-sm">{text}</p>
-      <span aria-hidden="true" className={`${strip} bg-done`}>
+      <span aria-hidden="true" className={`${strip} mt-auto bg-done`}>
         {link}
         <Icon name="right" className="size-4" />
       </span>

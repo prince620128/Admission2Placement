@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { courseFor, courses } from "../src/data/catalog/courses.ts";
 import { fakeUniversities } from "../src/data/catalog/fake-universities.ts";
@@ -9,6 +10,7 @@ import { checklist } from "../src/data/checklist.ts";
 import { fields, inWriting, packageParts, placementFaqs, stages } from "../src/data/placement.ts";
 import { courseWords, searchIndex } from "../src/data/search-index.ts";
 import { siteFaqs } from "../src/data/faqs.ts";
+import { photoFor } from "../src/data/photos.ts";
 import { programs } from "../src/data/programs.ts";
 import { emi, payback } from "../src/lib/money.ts";
 import { searchItems } from "../src/lib/search.ts";
@@ -86,6 +88,11 @@ test("EMI and payback", () => {
 test("every field of work points to courses that exist", () => {
   const slugs = new Set(courses.map((c) => c.slug));
   for (const f of fields) for (const slug of f.courses) assert.ok(slugs.has(slug), slug);
+});
+
+test("every course has its own photo, saved in both sizes", () => {
+  for (const c of courses) for (const width of [640, 1280]) assert.ok(existsSync(`public/photos/${photoFor[c.slug]}-${width}.webp`), `${c.slug} ${width}`);
+  assert.equal(new Set(courses.map((c) => photoFor[c.slug])).size, courses.length);
 });
 
 test("new content makes no banned promises", () => {

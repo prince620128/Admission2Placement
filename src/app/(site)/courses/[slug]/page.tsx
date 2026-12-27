@@ -106,7 +106,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       <div className="wrap grid gap-x-14 gap-y-12 pt-10 lg:grid-cols-[1fr_20rem]">
         <div className="min-w-0 space-y-14">
           <section id="overview">
-            <Photo id={photoFor[c.category]} sizes="(min-width: 64rem) 50rem, 100vw" className="mb-7 h-48 w-full rounded-lg md:h-72" />
+            <Photo id={photoFor[c.slug]} sizes="(min-width: 64rem) 50rem, 100vw" className="mb-7 h-48 w-full rounded-lg md:h-72" />
             <h2 className="text-2xl">About {c.name}</h2>
             <p className="mt-3 max-w-[76ch]">{overviews[c.slug].about}</p>
             <h3 className="mt-6 mb-3 text-base">Who it suits</h3>
