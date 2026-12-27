@@ -18,9 +18,9 @@ export function ContactBar() {
             WhatsApp
           </a>
         )}
-        <Link href="/suggest" className="flex items-center justify-center gap-1.5 bg-board">
-          <Icon name="spark" className="size-5" />
-          Find mine
+        <Link href="/apply" className="flex items-center justify-center gap-1.5 bg-stamp text-white">
+          <Icon name="ticket" className="size-5" />
+          Apply now
         </Link>
       </nav>
       {chat && (

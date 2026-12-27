@@ -70,7 +70,7 @@ export default async function UniversityPage({ params }: PageProps<"/university/
         <div className="wrap pt-4 pb-8">
           <Crumbs items={[{ href: "/universities", name: "Universities" }]} current={u.name} />
           <div className="mt-6 flex flex-wrap items-center gap-5">
-            <Badge name={u.name} size="large" />
+            <Badge name={u.name} type={u.type} size="large" />
             <div className="min-w-0 flex-1 basis-72">
               <h1 className="text-3xl">{u.name}</h1>
               <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-soft [&_.chip]:bg-white">

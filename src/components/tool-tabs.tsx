@@ -21,7 +21,7 @@ export function ToolTabs() {
             type="button"
             aria-pressed={g.id === active}
             onClick={() => setActive(g.id)}
-            className="min-h-11 rounded-full border border-stamp px-5 text-sm font-medium text-stamp hover:bg-white aria-pressed:bg-stamp aria-pressed:text-white"
+            className="min-h-11 rounded-md border border-rule bg-white px-5 text-sm font-semibold hover:border-stamp aria-pressed:border-stamp aria-pressed:bg-stamp aria-pressed:text-white"
           >
             {g.label}
           </button>
@@ -32,12 +32,12 @@ export function ToolTabs() {
           .filter((t) => t.group === active)
           .map((t) => (
             <li key={t.href}>
-              <Link href={t.href} className="card flex h-full flex-col p-4 hover:border-stamp">
-                <span className="grid size-10 place-items-center rounded-md bg-board">
-                  <Icon name={t.icon} className="size-5" />
+              <Link href={t.href} className="card card-link flex h-full flex-col p-4 md:p-5">
+                <span className="tile bg-board-soft text-ink">
+                  <Icon name={t.icon} className="size-5.5" />
                 </span>
-                <span className="mt-3 text-sm font-semibold">{t.name}</span>
-                <span className="mt-1 text-xs text-ink-soft">{t.text}</span>
+                <span className="mt-4 font-semibold">{t.name}</span>
+                <span className="mt-1 text-xs text-ink-soft md:text-sm">{t.text}</span>
               </Link>
             </li>
           ))}

@@ -53,7 +53,7 @@ export function CompareButton({ slug, name, className = "" }: Picked & { classNa
       disabled={full}
       title={full ? "You can compare three at a time" : undefined}
       onClick={() => write(on ? picked.filter((p) => p.slug !== slug) : [...picked, { slug, name }])}
-      className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-stamp px-3 text-xs font-semibold text-stamp hover:bg-platform disabled:cursor-not-allowed disabled:border-rule disabled:text-ink-soft aria-pressed:bg-stamp aria-pressed:text-white ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-rule px-3 text-xs font-semibold text-stamp hover:border-stamp hover:bg-platform disabled:cursor-not-allowed disabled:border-rule disabled:text-ink-soft aria-pressed:bg-stamp aria-pressed:text-white ${className}`}
     >
       <Icon name={on ? "check" : "plus"} className="size-4" />
       {on ? "Added" : "Compare"}
@@ -69,7 +69,7 @@ export function CompareTray() {
   return (
     <>
       {/* Keeps the end of the footer clear of the bar. */}
-      <div aria-hidden="true" className="no-print h-16 bg-ink" />
+      <div aria-hidden="true" className="no-print h-16 bg-mist" />
       <section aria-label="Universities to compare" className="no-print fixed inset-x-0 bottom-14 z-20 border-t border-rule bg-white shadow-pop md:bottom-0">
         <div className="wrap flex items-center gap-3 py-2.5">
           <ul className="strip min-w-0 flex-1 gap-2">

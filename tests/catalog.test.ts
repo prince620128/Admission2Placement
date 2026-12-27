@@ -6,9 +6,11 @@ import { fees } from "../src/data/catalog/fees.ts";
 import { modeFacts, overviews } from "../src/data/catalog/overviews.ts";
 import { findUniversities, getUniversity, programmesFor, specialisationsFor, universities } from "../src/data/catalog/universities.ts";
 import { checklist } from "../src/data/checklist.ts";
+import { courseWords, searchIndex } from "../src/data/search-index.ts";
 import { siteFaqs } from "../src/data/faqs.ts";
 import { programs } from "../src/data/programs.ts";
 import { emi, payback } from "../src/lib/money.ts";
+import { searchItems } from "../src/lib/search.ts";
 
 test("every course joins to an application type, an introduction and, for degrees, the UGC list", () => {
   assert.equal(new Set(courses.map((c) => c.slug)).size, courses.length);
@@ -79,4 +81,25 @@ test("EMI and payback", () => {
 test("new content makes no banned promises", () => {
   const text = JSON.stringify([courses, overviews, modeFacts, siteFaqs, checklist]).toLowerCase();
   for (const phrase of ["100%", "assured", "guaranteed admission", "direct admission", "lowest fee guarantee", "no. 1", "best university"]) assert.ok(!text.includes(phrase), phrase);
+});
+
+test("search finds what people type", () => {
+  const first = (typed: string) => searchItems(searchIndex, typed)[0]?.href;
+  assert.equal(first("mba"), "/courses/mba");
+  assert.equal(first("MBA online fees"), "/courses/mba");
+  assert.equal(first("b.com"), "/courses/bcom");
+  assert.equal(first("b tech"), "/courses/btech");
+  assert.equal(first("12th"), "/courses/class-12");
+  assert.equal(first("mbbs"), "/courses/medical-ug");
+  assert.equal(first("lpu"), "/university/lovely-professional-university");
+  assert.equal(first("IGNOU"), "/university/indira-gandhi-national-open-university-ignou");
+  assert.deepEqual(searchItems(searchIndex, "lpu").map((i) => i.href), ["/university/lovely-professional-university"]);
+  assert.equal(first("du"), "/university/university-of-delhi");
+  assert.equal(first("manipal jaipur"), "/university/manipal-university-jaipur");
+  assert.deepEqual(searchItems(searchIndex, "zzqq"), []);
+  assert.deepEqual(searchItems(searchIndex, "  "), []);
+  // Every extra word must belong to a course that exists.
+  const slugs = new Set(courses.map((c) => c.slug));
+  for (const slug of Object.keys(courseWords)) assert.ok(slugs.has(slug), slug);
+  assert.equal(new Set(searchIndex.map((i) => i.href)).size, searchIndex.length);
 });

@@ -36,7 +36,7 @@ export function Crumbs({ items, current }: { items: Crumb[]; current: string }) 
 export function PageHead({ title, crumbs, crumb, children }: { title: string; crumbs?: Crumb[]; crumb?: string; children?: ReactNode }) {
   return (
     <div className="mb-10 bg-platform">
-      <div className="wrap pt-4 pb-8 md:pb-10">
+      <div className="wrap pt-5 pb-9 md:pb-12">
         <Crumbs items={crumbs ?? []} current={crumb ?? title} />
         <h1 className="mt-4 max-w-[34ch] text-3xl">{title}</h1>
         {children && <div className="mt-3 max-w-[72ch] text-ink-soft">{children}</div>}
@@ -48,12 +48,12 @@ export function PageHead({ title, crumbs, crumb, children }: { title: string; cr
 /** A section heading with an optional link on the right. */
 export function SectionHead({ title, text, href, link, id }: { title: string; text?: ReactNode; href?: string; link?: string; id?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-9">
       <div>
-        <h2 id={id} className="text-2xl">
+        <h2 id={id} className="text-section">
           {title}
         </h2>
-        {text && <p className="mt-1.5 max-w-[70ch] text-sm text-ink-soft md:text-base">{text}</p>}
+        {text && <p className="mt-2 max-w-[64ch] text-ink-soft">{text}</p>}
       </div>
       {href && (
         <Link href={href} className="btn-quiet">
@@ -69,11 +69,11 @@ export function Faqs({ items, schema = true }: { items: { q: string; a: string }
     <div className="space-y-3">
       {items.map((f) => (
         <details key={f.q} className="group card shadow-none open:border-stamp">
-          <summary className="flex min-h-13 list-none items-center justify-between gap-4 px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-14 list-none items-center justify-between gap-4 px-5 py-3.5 font-medium [&::-webkit-details-marker]:hidden">
             {f.q}
             <Icon name="down" className="size-5 text-stamp group-open:rotate-180" />
           </summary>
-          <p className="max-w-[80ch] px-4 pb-4 text-sm text-ink-soft">{f.a}</p>
+          <p className="max-w-[80ch] px-5 pb-5 text-sm text-ink-soft">{f.a}</p>
         </details>
       ))}
       {schema && (

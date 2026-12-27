@@ -27,7 +27,7 @@ export function SectionTabs({ items }: { items: { id: string; label: string }[] 
   }, [active]);
 
   return (
-    <nav aria-label="On this page" className="no-print sticky top-16 z-20 border-b border-rule bg-white lg:top-20">
+    <nav aria-label="On this page" className="no-print sticky top-16 z-20 border-b border-rule bg-white lg:top-18">
       <ul ref={bar} className="strip wrap relative gap-1">
         {items.map((i) => (
           <li key={i.id} className="shrink-0">

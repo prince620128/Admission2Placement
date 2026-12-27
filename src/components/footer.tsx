@@ -1,61 +1,101 @@
 import Link from "next/link";
 import { formatPhone, site, whatsappLink } from "@/config/site";
-import { categories, coursesIn } from "@/data/catalog/courses";
+import { courses, coursesIn, type CategoryId } from "@/data/catalog/courses";
 import { ugcSource } from "@/data/catalog/universities";
 import { tools } from "@/data/nav";
-import { Icon } from "./icon";
+import { Icon, type IconId } from "./icon";
+import { Logo } from "./logo";
 import { External } from "./page";
 
-const policies = [
-  ["/contact", "Contact us"],
-  ["/privacy", "Privacy"],
-  ["/terms", "Terms"],
-  ["/refunds", "Fees and refunds"],
+type Links = string[][];
+
+const links = (...ids: CategoryId[]): Links => ids.flatMap((id) => coursesIn(id)).map((c) => [`/courses/${c.slug}`, c.name]);
+const [afterGraduation, afterTwelfth] = [["mtech", "medical-pg"], ["btech", "medical-ug"]].map((slugs) => slugs.map((slug) => courses.find((c) => c.slug === slug)!).map((c) => [`/courses/${c.slug}`, c.name]));
+const group = (name: "before" | "after"): Links => tools.filter((t) => t.group === name).map((t) => [t.href, t.name]);
+const inMode = (mode: string): Links => ["mba", "mca", "bba", "bca", "bcom", "ba", "ma"].map((code) => [`/universities?course=${code}&mode=${mode}`, courses.find((c) => c.degree === code)!.name]);
+
+const columns: [string, Links][] = [
+  ["After 12th", [...links("ug"), ...afterTwelfth]],
+  ["After graduation", [...links("pg"), ...afterGraduation]],
+  ["Free tools", group("before")],
+  ["Help", [...group("after"), ["/privacy", "Privacy"], ["/terms", "Terms"], ["/refunds", "Fees and refunds"]]],
+];
+
+const rows: [string, Links][] = [
+  ["Class 10 and 12", [...links("school"), ["/nios-vs-bosse", "NIOS or BOSSE"]]],
+  ["Online degrees", inMode("online")],
+  ["Distance degrees", inMode("distance")],
+  ["Universities by state", ["Bihar", "Jharkhand", "Uttar Pradesh", "Delhi", "West Bengal", "Haryana", "Rajasthan", "Karnataka", "Tamil Nadu"].map((s) => [`/universities?state=${encodeURIComponent(s)}`, s])],
 ];
 
 export function Footer() {
+  const contact: { href: string; icon: IconId; text: string }[] = [
+    ...site.phones.map((p) => ({ href: `tel:+91${p}`, icon: "phone" as const, text: formatPhone(p) })),
+    ...(site.whatsapp ? [{ href: whatsappLink("Hello, I need help with an admission."), icon: "chat" as const, text: "WhatsApp" }] : []),
+    ...(site.email ? [{ href: `mailto:${site.email}`, icon: "mail" as const, text: site.email }] : []),
+  ];
   return (
-    <footer className="mt-20 bg-ink pb-24 text-white md:pb-0">
-      <div className="wrap grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
-        {categories.map((c) => (
-          <Column key={c.id} title={c.name} links={coursesIn(c.id).map((x) => [`/courses/${x.slug}`, x.name])} />
-        ))}
-        <Column title="Tools" links={tools.map((t) => [t.href, t.name])} wide />
-        <Column title="Universities" links={[["/universities", "All universities"], ["/universities?mode=online", "Online courses"], ["/universities?mode=distance", "Distance courses"], ["/universities?type=Open+university", "Open universities"], ["/universities?state=Bihar", "Universities in Bihar"], ["/universities?state=Jharkhand", "Universities in Jharkhand"]]} />
-        <Column title="Help and policies" links={policies} />
-        <section className="lg:col-span-2">
-          <h2 className="text-sm font-semibold">Talk to us</h2>
-          <ul className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-            {site.phones.map((p) => (
-              <li key={p}>
-                <a href={`tel:+91${p}`} className="flex min-h-9 items-center gap-2 hover:underline">
-                  <Icon name="phone" className="size-4 text-board" />
-                  {formatPhone(p)}
+    <footer className="mt-20 border-t border-rule bg-mist pb-20 md:mt-24 md:pb-0">
+      <div className="wrap grid gap-x-10 gap-y-12 py-14 lg:grid-cols-[1.25fr_2.6fr] lg:py-16">
+        <section aria-labelledby="contact-us">
+          <Logo />
+          <p className="mt-4 max-w-[38ch] text-sm text-ink-soft">Recognised admission routes from Class 10 to MBA, with the official source beside every figure.</p>
+          <h2 id="contact-us" className="sr-only">
+            Contact us
+          </h2>
+          <ul className="mt-5 space-y-1 text-sm font-medium">
+            {contact.map((c) => (
+              <li key={c.href}>
+                <a href={c.href} className="group inline-flex min-h-11 items-center gap-3 break-all hover:text-stamp">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-sm border border-rule bg-white text-stamp group-hover:border-stamp">
+                    <Icon name={c.icon} className="size-4.5" />
+                  </span>
+                  {c.text}
                 </a>
               </li>
             ))}
-            {site.whatsapp && (
-              <li>
-                <a href={whatsappLink("Hello, I need help with an admission.")} className="flex min-h-9 items-center gap-2 hover:underline">
-                  <Icon name="chat" className="size-4 text-board" />
-                  WhatsApp
-                </a>
-              </li>
-            )}
-            {site.email && (
-              <li>
-                <a href={`mailto:${site.email}`} className="flex min-h-9 items-center gap-2 break-all hover:underline">
-                  <Icon name="pen" className="size-4 text-board" />
-                  {site.email}
-                </a>
-              </li>
-            )}
           </ul>
-          {site.address && <p className="mt-3 text-sm text-white/80">{site.address}</p>}
+          {site.address && <p className="mt-4 text-sm text-ink-soft">{site.address}</p>}
         </section>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          {columns.map(([title, items]) => (
+            <nav key={title} aria-label={title}>
+              <h2 className="text-sm tracking-normal">{title}</h2>
+              <ul className="mt-3 text-sm text-ink-soft">
+                {items.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex min-h-9 items-center hover:text-stamp hover:underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
-      <div className="border-t border-white/20">
-        <div className="wrap space-y-3 py-6 text-xs text-white/80 [&_.link]:text-white">
+
+      <div className="wrap">
+        <div className="space-y-4 border-t border-rule py-8 md:space-y-1">
+          {rows.map(([title, items]) => (
+            <nav key={title} aria-label={title} className="text-sm md:grid md:grid-cols-[12rem_1fr] md:items-baseline">
+              <h2 className="text-sm tracking-normal">{title}</h2>
+              <ul className="flex flex-wrap gap-x-5 text-ink-soft">
+                {items.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex min-h-9 items-center hover:text-stamp hover:underline">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+
+      <div className="wrap">
+        <div className="space-y-3 border-t border-rule py-8 text-xs text-ink-soft">
           <p className="max-w-[110ch]">
             {site.name} guides students and helps with applications. We are not a board, university or government office, and
             we do not issue certificates. University and course details come from the <External href={ugcSource.url}>UGC list for {ugcSource.year}</External>,
@@ -68,22 +108,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function Column({ title, links, wide }: { title: string; links: string[][]; wide?: boolean }) {
-  return (
-    <nav aria-label={title} className={wide ? "sm:col-span-2 lg:col-span-1" : undefined}>
-      <h2 className="text-sm font-semibold">{title}</h2>
-      <ul className={`mt-2 text-sm text-white/85 ${wide ? "sm:columns-2 lg:columns-1" : ""}`}>
-        {links.map(([href, label]) => (
-          <li key={href}>
-            <Link href={href} className="inline-flex min-h-8 items-center hover:text-white hover:underline">
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }

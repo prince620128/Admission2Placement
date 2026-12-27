@@ -10,7 +10,7 @@ import { useForm } from "@/components/use-form";
 export function LeadForm({ topic, title = "Talk to a counsellor" }: { topic: string; title?: string }) {
   const { state, pending, formProps } = useForm(requestCallback);
   return (
-    <section id="enquire" className="card p-5">
+    <section id="enquire" className="card p-6">
       {state.result ? (
         <Sent>
           <h2 className="text-xl">Request sent</h2>

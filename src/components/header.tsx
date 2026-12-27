@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { tools } from "@/data/nav";
 import { Icon, type IconId } from "./icon";
 import { Logo } from "./logo";
+import { Search } from "./search";
 
 export type MenuCategory = { id: string; name: string; tagLine: string; courses: { slug: string; name: string; fullName: string; icon: IconId }[] };
 
@@ -13,6 +14,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
   const pathname = usePathname();
   const bar = useRef<HTMLElement>(null);
   const drawer = useRef<HTMLDialogElement>(null);
+  const finder = useRef<HTMLDialogElement>(null);
 
   function closeMenus(except?: EventTarget | null) {
     for (const d of bar.current?.querySelectorAll("details") ?? []) if (d !== except) d.open = false;
@@ -21,6 +23,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
   useEffect(() => {
     closeMenus();
     drawer.current?.close();
+    finder.current?.close();
   }, [pathname]);
 
   useEffect(() => {
@@ -48,10 +51,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
 
   return (
     <header ref={bar} className="sticky top-0 z-30 border-b border-rule bg-white">
-      <div className="wrap flex h-16 items-center gap-2 lg:h-20 lg:gap-4">
-        <button type="button" aria-label="Open menu" onClick={() => drawer.current?.showModal()} className="-ml-2 grid size-11 place-items-center rounded-md hover:bg-platform lg:hidden">
-          <Icon name="menu" className="size-6" />
-        </button>
+      <div className="wrap flex h-16 items-center gap-2 lg:h-18 lg:gap-3">
         <Link href="/" aria-label="Admission2Placement home" className="mr-auto rounded-sm lg:mr-2">
           <Logo />
         </Link>
@@ -86,25 +86,34 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
               ))}
             </ul>
           </details>
-          <Link href="/nios-vs-bosse" aria-current={top("/nios-vs-bosse")} className={`${item}`}>
+          <Link href="/nios-vs-bosse" aria-current={top("/nios-vs-bosse")} className={item}>
             10th and 12th
           </Link>
         </nav>
 
+        <button type="button" aria-label="Search" onClick={() => finder.current?.showModal()} className="grid size-11 place-items-center rounded-md hover:bg-platform">
+          <Icon name="search" className="size-5.5" />
+        </button>
         <Link href="/track" className="hidden min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap hover:bg-platform xl:flex">
           Check status
         </Link>
-        <Link href="/suggest" className="btn-quiet hidden whitespace-nowrap md:inline-flex">
+        <Link href="/suggest" className="btn-quiet hidden whitespace-nowrap md:inline-flex lg:max-xl:hidden">
           <Icon name="spark" className="size-4" />
           Find my university
         </Link>
-        <Link href="/apply" className="btn px-4 whitespace-nowrap">
-          <span className="sm:hidden">Apply</span>
-          <span className="max-sm:hidden">Apply now</span>
+        <Link href="/apply" className="btn hidden whitespace-nowrap sm:inline-flex">
+          Apply now
         </Link>
+        <button type="button" aria-label="Open menu" onClick={() => drawer.current?.showModal()} className="-mr-2 grid size-11 place-items-center rounded-md hover:bg-platform lg:hidden">
+          <Icon name="menu" className="size-6" />
+        </button>
       </div>
 
-      <dialog ref={drawer} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} className="m-0 h-dvh max-h-none w-[min(22rem,88vw)] max-w-none overflow-y-auto bg-white p-0 backdrop:bg-ink/50">
+      <dialog ref={finder} aria-label="Search" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} className="mx-auto mt-3 mb-0 w-[min(42rem,calc(100vw-1.5rem))] max-w-none overflow-visible rounded-xl bg-white p-3 shadow-pop backdrop:bg-ink/50 md:mt-20 md:p-4">
+        <Search onDone={() => finder.current?.close()} />
+      </dialog>
+
+      <dialog ref={drawer} aria-label="Menu" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(22rem,88vw)] max-w-none overflow-y-auto bg-white p-0 backdrop:bg-ink/50">
         <div className="flex h-16 items-center justify-between border-b border-rule px-5">
           <Logo />
           <button type="button" aria-label="Close menu" onClick={() => drawer.current?.close()} className="-mr-2 grid size-11 place-items-center rounded-md hover:bg-platform">

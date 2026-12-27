@@ -58,7 +58,11 @@ export function findUniversities({ q, course, mode, state, type }: Filters) {
     .filter((u) => {
       if (state && u.state !== state) return false;
       if (type && u.type !== type) return false;
-      if (words.length && !words.every((w) => `${u.name} ${u.state}`.toLowerCase().includes(w))) return false;
+      if (words.length) {
+        const text = `${u.name} ${u.state}`.toLowerCase();
+        const short = initials(u.name).toLowerCase();
+        if (!words.every((w) => text.includes(w) || short === w)) return false;
+      }
       return programmesFor(u, course).some((p) => (mode === "online" ? p.online : mode === "distance" ? p.distance : true));
     })
     .sort((a, b) => programmesFor(b, course).length - programmesFor(a, course).length || a.name.localeCompare(b.name));

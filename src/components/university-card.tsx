@@ -9,10 +9,19 @@ const modeName = { online: "Online", distance: "Distance" };
 
 const badgeSize = { small: "size-12 text-xs", large: "size-18 text-lg md:size-22 md:text-xl" };
 
-export function Badge({ name, size = "small" }: { name: string; size?: keyof typeof badgeSize }) {
+/** The badge colour says what kind of university it is. The words beside it say the same. */
+const badgeColor: Record<string, string> = {
+  "Central university": "bg-ink text-board",
+  "Open university": "bg-management text-white",
+  "State university": "bg-engineering text-white",
+  "Deemed university": "bg-degrees text-white",
+  "Private university": "bg-stamp text-white",
+};
+
+export function Badge({ name, type, size = "small" }: { name: string; type: string; size?: keyof typeof badgeSize }) {
   const short = initials(name);
   return (
-    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-md bg-ink font-bold text-board ${badgeSize[size]}`}>
+    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-md font-bold ${badgeColor[type]} ${badgeSize[size]}`}>
       <span className={short.length > 4 ? "text-[0.85em] tracking-tight" : undefined}>{short}</span>
     </span>
   );
@@ -29,42 +38,44 @@ export function ModeChips({ modes }: { modes: ("online" | "distance")[] }) {
 export function UniversityCard({ university: u, course }: { university: University; course?: string }) {
   const list = programmesFor(u, course);
   const degree = course ? courseFor(list[0].course) : undefined;
-  const fee = degree && feesFor(u.slug, course).find((f) => f.total);
+  const totals = feesFor(u.slug, course).flatMap((f) => f.total ?? []);
+  const levels = [...new Set(list.map((p) => p.level))].sort().reverse();
   const href = degree ? `/university/${u.slug}/${degree.slug}` : `/university/${u.slug}`;
+  const facts = [
+    [list.length === 1 ? "Course" : "Courses", list.length],
+    totals.length ? ["Full fee from", rupees(Math.min(...totals))] : ["Level", levels.join(" and ")],
+  ];
   return (
-    <li className="card relative flex flex-col p-4 hover:border-stamp">
-      <div className="flex gap-3">
-        <Badge name={u.name} />
+    <li className="card card-link relative flex flex-col p-5">
+      <div className="flex gap-3.5">
+        <Badge name={u.name} type={u.type} />
         <div className="min-w-0">
-          <h3 className="text-sm leading-snug">
-            <Link href={href} className="after:absolute after:inset-0 after:rounded-md hover:text-stamp">
+          <h3 className="text-[0.9375rem] leading-snug">
+            <Link href={href} className="after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
               {u.name}
             </Link>
           </h3>
-          <p className="mt-1 flex items-center gap-1 text-xs text-ink-soft">
-            <Icon name="pin" className="size-3.5" />
-            {u.state}
+          <p className="mt-1 text-xs text-ink-soft">
+            {u.type}, {u.state}
           </p>
         </div>
       </div>
-      <p className="mt-3 flex flex-wrap gap-1.5">
-        <span className="chip bg-board-soft text-ink">
-          {list.length} {degree ? degree.name : ""} {list.length === 1 ? "course" : "courses"}
-        </span>
+      <p className="mt-4 mb-4 flex flex-wrap gap-1.5">
+        {degree && <span className="chip bg-board-soft text-ink">{degree.name}</span>}
         <ModeChips modes={modesOf(list)} />
       </p>
-      <p className="mt-2 text-xs text-ink-soft">
-        {u.type}
-        {fee && (
-          <>
-            {". "}
-            <b className="font-semibold text-ink">{rupees(fee.total!)}</b> in total
-          </>
-        )}
-      </p>
-      <div className="relative z-1 mt-auto flex gap-2 pt-4">
-        <Link href={href} tabIndex={-1} aria-hidden="true" className="btn min-h-11 flex-1 px-3 text-xs">
+      <dl className="mt-auto grid grid-cols-2 divide-x divide-rule rounded-md bg-mist py-3">
+        {facts.map(([label, value]) => (
+          <div key={label} className="flex flex-col-reverse px-3.5">
+            <dt className="text-xs text-ink-soft">{label}</dt>
+            <dd className="font-semibold tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="relative z-1 mt-4 flex items-center justify-between gap-2">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className="flex min-h-11 flex-1 items-center gap-1 text-sm font-semibold text-stamp">
           View details
+          <Icon name="right" className="size-4" />
         </Link>
         <CompareButton slug={u.slug} name={u.name} />
       </div>
