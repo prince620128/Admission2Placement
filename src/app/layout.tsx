@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Figtree, Source_Serif_4 } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const poppins = Poppins({
-  subsets: ["latin", "latin-ext", "devanagari"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
+// Headings look like a university prospectus. Everything else is plain and easy to read.
+const heading = Source_Serif_4({ subsets: ["latin"], weight: "600", variable: "--font-heading", display: "swap" });
+const text = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-text", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -28,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={poppins.variable}>
+    <html lang="en-IN" className={`${heading.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

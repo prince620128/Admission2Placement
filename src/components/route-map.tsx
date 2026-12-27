@@ -19,7 +19,7 @@ export function RouteMap() {
           {startPoints.map((s) => (
             <label
               key={s.id}
-              className="flex min-h-16 flex-col justify-center rounded-sm border-2 border-rule bg-white px-3 py-2 leading-tight hover:border-ink has-checked:border-ink has-checked:bg-board has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-stamp"
+              className="flex min-h-13 items-center rounded-sm border-2 border-rule bg-white px-3 py-2 leading-tight hover:border-ink has-checked:border-ink has-checked:bg-board has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-stamp"
             >
               <input
                 type="radio"
@@ -32,10 +32,7 @@ export function RouteMap() {
                 }}
                 className="sr-only"
               />
-              <span lang="hi" className="text-sm font-medium">
-                {s.hi}
-              </span>
-              <span className="font-bold">{s.label}</span>
+              <span className="font-semibold">{s.label}</span>
             </label>
           ))}
         </div>
@@ -119,29 +116,26 @@ function MapDrawing({ selected, animate }: { selected: StartId; animate: boolean
         const width = Math.max(st.name.length * 9.5 + 26, 88);
         return (
           <g key={id} opacity={on ? 1 : 0.55}>
-            <circle cx={st.x} cy={st.y} r={here ? 13 : 10} fill="#fff" stroke="#14163a" strokeWidth={here ? 6 : 4} />
+            <circle cx={st.x} cy={st.y} r={here ? 13 : 10} fill="var(--color-white)" stroke="var(--color-ink)" strokeWidth={here ? 6 : 4} />
             {here && (
               <rect
                 x={st.x - width / 2}
-                y={st.y - 74}
+                y={st.y - 62}
                 width={width}
-                height={50}
-                rx={4}
-                fill="#ffd21f"
-                stroke="#14163a"
+                height={36}
+                rx={6}
+                fill="var(--color-board)"
+                stroke="var(--color-ink)"
                 strokeWidth={2}
               />
             )}
-            <text x={st.x} y={st.y - 54} textAnchor="middle" fontSize="14" fontWeight="500" fill="#14163a" lang="hi">
-              {st.hi}
-            </text>
             <text
               x={st.x}
-              y={st.y - 34}
+              y={st.y - 38}
               textAnchor="middle"
               fontSize="18"
               fontWeight="700"
-              fill="#14163a"
+              fill="var(--color-ink)"
               stroke={here ? "none" : "#fff"}
               strokeWidth={here ? 0 : 5}
               paintOrder="stroke"

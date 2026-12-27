@@ -11,10 +11,10 @@ const badgeSize = { small: "size-12 text-xs", large: "size-18 text-lg md:size-22
 
 /** The badge colour says what kind of university it is. The words beside it say the same. */
 const badgeColor: Record<string, string> = {
-  "Central university": "bg-ink text-board",
+  "Central university": "bg-board text-ink",
   "Open university": "bg-management text-white",
   "State university": "bg-engineering text-white",
-  "Deemed university": "bg-degrees text-white",
+  "Deemed university": "bg-school text-white",
   "Private university": "bg-stamp text-white",
 };
 
@@ -50,7 +50,7 @@ export function UniversityCard({ university: u, course }: { university: Universi
       <div className="flex gap-3.5">
         <Badge name={u.name} type={u.type} />
         <div className="min-w-0">
-          <h3 className="text-[0.9375rem] leading-snug">
+          <h3 className="text-base leading-snug">
             <Link href={href} className="after:absolute after:inset-0 after:rounded-lg hover:text-stamp">
               {u.name}
             </Link>

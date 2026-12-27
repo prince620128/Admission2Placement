@@ -29,12 +29,7 @@ export function StatusHistory({ status, events }: Pick<TrackResult, "status" | "
                 aria-hidden="true"
                 className={`absolute top-0 left-0 z-1 size-[1.375rem] rounded-full border-4 ${done ? "border-stamp" : "border-rule"} ${here ? "bg-board" : "bg-white"}`}
               />
-              <span className={here ? "font-bold" : done ? "" : "text-ink-soft"}>
-                <span lang="hi" className="block text-sm">
-                  {statusInfo[s].hi}
-                </span>
-                {statusInfo[s].label}
-              </span>
+              <span className={here ? "font-bold" : done ? "" : "text-ink-soft"}>{statusInfo[s].label}</span>
             </li>
           );
         })}

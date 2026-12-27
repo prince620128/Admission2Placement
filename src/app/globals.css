@@ -1,57 +1,59 @@
 @import "tailwindcss";
 
 @theme {
+  /* Navy, gold and green are the logo's own colours. */
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #14163a;
-  --color-ink-soft: #4b5068;
-  --color-stamp: #2b3fd0;
-  --color-stamp-dark: #1f2f9f;
-  --color-board: #ffd21f;
-  --color-board-soft: #fff6cf;
-  --color-platform: #eef2ff;
-  --color-mist: #f6f8ff;
-  --color-panel: #dfe6ff;
-  --color-rule: #e0e5f4;
-  --color-field: #7d83a0;
-  --color-school: #b62a6b;
-  --color-engineering: #0f6fbf;
-  --color-management: #0a7355;
-  --color-medical: #c8252f;
-  --color-degrees: #7a4fbf;
+  --color-ink: #04164a;
+  --color-ink-soft: #3b4766;
+  --color-stamp: #0b3b91;
+  --color-stamp-dark: #072a6b;
+  --color-board: #f0bf4c;
+  --color-board-soft: #fcf3dc;
+  --color-platform: #eef3fb;
+  --color-mist: #f6f9fd;
+  --color-panel: #d8e2f3;
+  --color-rule: #dfe6f1;
+  --color-field: #74809d;
+  --color-school: #94600f;
+  --color-engineering: #1769b5;
+  --color-management: #046b4c;
+  --color-medical: #c22f38;
+  --color-degrees: #6a55a8;
   --color-error: #b3161f;
-  --color-done: #0a7355;
+  --color-done: #046b4c;
 
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --font-display: var(--font-heading), Georgia, serif;
 
   /* Small for controls, medium for buttons and fields, large for cards, extra large for panels. */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.75rem;
-  --shadow-card: 0 1px 2px rgb(20 22 58 / 0.04), 0 10px 24px -14px rgb(20 22 58 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(20 22 58 / 0.04), 0 18px 36px -16px rgb(43 63 208 / 0.28);
-  --shadow-pop: 0 20px 48px -16px rgb(20 22 58 / 0.32);
+  --shadow-card: 0 1px 2px rgb(4 22 74 / 0.04), 0 10px 24px -14px rgb(4 22 74 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(4 22 74 / 0.04), 0 18px 36px -16px rgb(11 59 145 / 0.28);
+  --shadow-pop: 0 20px 48px -16px rgb(4 22 74 / 0.32);
   --breakpoint-xs: 26rem;
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: 1.55;
-  --text-base: 1rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.125rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.1875rem;
   --text-lg--line-height: 1.5;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.4;
-  --text-2xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --text-2xl--line-height: 1.3;
-  --text-3xl: clamp(1.625rem, 1.3rem + 1.4vw, 2.375rem);
-  --text-3xl--line-height: 1.2;
-  --text-section: clamp(1.625rem, 1.3rem + 1.35vw, 2.375rem);
-  --text-section--line-height: 1.2;
-  --text-hero: clamp(2.125rem, 1.45rem + 2.9vw, 3.75rem);
-  --text-hero--line-height: 1.08;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-2xl--line-height: 1.25;
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --text-3xl--line-height: 1.15;
+  --text-section: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --text-section--line-height: 1.16;
+  --text-hero: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-hero--line-height: 1.05;
 }
 
 @layer base {
@@ -68,15 +70,14 @@
   }
   h1,
   h2 {
+    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
   h3 {
-    font-weight: 600;
-  }
-  [lang="hi"] {
-    letter-spacing: 0;
+    font-weight: 650;
+    letter-spacing: -0.005em;
   }
   p {
     text-wrap: pretty;
@@ -253,11 +254,11 @@
 select.field {
   padding-right: 2.25rem;
   appearance: none;
-  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b3fd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
+  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3b91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
   text-overflow: ellipsis;
 }
 
-/* The yellow platform board. Used only for "you are here". */
+/* The gold platform board. Used only for "you are here". */
 @utility board {
   background: var(--color-board);
   color: var(--color-ink);

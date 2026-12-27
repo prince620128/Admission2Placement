@@ -76,7 +76,7 @@ export function ChoiceField({
   onChange,
   defaultValue,
 }: Base & {
-  options: { value: string; label: string; hi?: string }[];
+  options: { value: string; label: string }[];
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -89,7 +89,7 @@ export function ChoiceField({
         {options.map((o) => (
           <label
             key={o.value}
-            className="flex min-h-12 flex-col justify-center rounded-md border-[1.5px] border-field px-4 py-1.5 leading-tight hover:bg-platform has-checked:border-stamp has-checked:bg-stamp has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-stamp"
+            className="flex min-h-12 items-center rounded-md border-[1.5px] border-field px-4 py-1.5 leading-tight hover:bg-platform has-checked:border-stamp has-checked:bg-stamp has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-stamp"
           >
             <input
               type="radio"
@@ -100,11 +100,6 @@ export function ChoiceField({
                 ? { checked: value === o.value, onChange: () => onChange(o.value) }
                 : { defaultChecked: defaultValue === o.value })}
             />
-            {o.hi && (
-              <span lang="hi" className="text-sm">
-                {o.hi}
-              </span>
-            )}
             <span className="font-medium">{o.label}</span>
           </label>
         ))}

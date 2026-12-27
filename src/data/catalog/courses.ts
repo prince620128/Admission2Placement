@@ -4,14 +4,14 @@ import type { DegreeCode } from "./universities.ts";
 
 export type CategoryId = "pg" | "ug" | "school" | "engineering" | "medical";
 
-export type Category = { id: CategoryId; name: string; hi: string; tagLine: string };
+export type Category = { id: CategoryId; name: string; tagLine: string };
 
 export const categories: Category[] = [
-  { id: "school", name: "10th and 12th", hi: "दसवीं और बारहवीं", tagLine: "Also if you failed" },
-  { id: "ug", name: "UG courses", hi: "स्नातक", tagLine: "After 12th" },
-  { id: "pg", name: "PG courses", hi: "स्नातकोत्तर", tagLine: "After graduation" },
-  { id: "engineering", name: "Engineering", hi: "इंजीनियरिंग", tagLine: "Campus only" },
-  { id: "medical", name: "Medical", hi: "मेडिकल", tagLine: "Through NEET" },
+  { id: "school", name: "10th and 12th", tagLine: "Also if you failed" },
+  { id: "ug", name: "UG courses", tagLine: "After 12th" },
+  { id: "pg", name: "PG courses", tagLine: "After graduation" },
+  { id: "engineering", name: "Engineering", tagLine: "Campus only" },
+  { id: "medical", name: "Medical", tagLine: "Through NEET" },
 ];
 
 export type IconName =
@@ -22,7 +22,6 @@ export type Course = {
   slug: string;
   name: string;
   fullName: string;
-  hi: string;
   category: CategoryId;
   line: LineId;
   icon: IconName;
@@ -55,13 +54,13 @@ type Extra = Pick<Course, "fullName" | "category" | "icon" | "duration" | "mode"
 /** A course that already has its own application type. */
 function fromProgram(slug: ProgramSlug, extra: Extra): Course {
   const p = getProgram(slug)!;
-  const { title, summary, eligibility, steps, documents, costs, careful, links, compareBoards, name, hi, line } = p;
-  return { slug, name, hi, line, title, summary, eligibility, steps, documents, costs, careful, links, compareBoards, program: slug, ...extra, faqs: [...p.faqs, ...(extra.faqs ?? [])] };
+  const { title, summary, eligibility, steps, documents, costs, careful, links, compareBoards, name, line } = p;
+  return { slug, name, line, title, summary, eligibility, steps, documents, costs, careful, links, compareBoards, program: slug, ...extra, faqs: [...p.faqs, ...(extra.faqs ?? [])] };
 }
 
 type DegreeInput = Pick<
   Course,
-  "slug" | "name" | "fullName" | "hi" | "icon" | "duration" | "title" | "summary" | "eligibility" | "subjects" | "after" | "faqs"
+  "slug" | "name" | "fullName" | "icon" | "duration" | "title" | "summary" | "eligibility" | "subjects" | "after" | "faqs"
 > & { degree: DegreeCode };
 
 /** A degree that shares the general UG or PG application type. */
@@ -108,7 +107,7 @@ export const courses: Course[] = [
     faqs: [validDegree],
   }),
   degree("ug", {
-    slug: "bca", degree: "bca", name: "BCA", fullName: "Bachelor of Computer Applications", hi: "बीसीए", icon: "code", duration: "3 years, or 4 with honours",
+    slug: "bca", degree: "bca", name: "BCA", fullName: "Bachelor of Computer Applications", icon: "code", duration: "3 years, or 4 with honours",
     title: "BCA admission, on campus, online or by distance",
     summary: "A computer degree without the engineering route. You learn programming, databases and web work, then move to a job or an MCA.",
     eligibility: ["Class 12 pass in any stream at most universities", "Mathematics in Class 12 at some universities", "Minimum marks set by the university"],
@@ -117,7 +116,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Is BCA the same as BTech in Computer Science?", a: "No. BTech is a four-year engineering degree and cannot be done online or by distance. BCA is a computer applications degree, and it can." }],
   }),
   degree("ug", {
-    slug: "bcom", degree: "bcom", name: "BCom", fullName: "Bachelor of Commerce", hi: "बीकॉम", icon: "calculator", duration: "3 years, or 4 with honours",
+    slug: "bcom", degree: "bcom", name: "BCom", fullName: "Bachelor of Commerce", icon: "calculator", duration: "3 years, or 4 with honours",
     title: "BCom admission, on campus, online or by distance",
     summary: "Accounts, tax and business law. Many students keep it running next to CA, CS or CMA, or next to a job.",
     eligibility: ["Class 12 pass, commerce preferred at some universities", "Minimum marks set by the university", "CUET score for many central university campuses"],
@@ -126,7 +125,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I do BCom and CA together?", a: "Many students do. An online or distance BCom leaves more time, but check that exam dates do not clash." }],
   }),
   degree("ug", {
-    slug: "ba", degree: "ba", name: "BA", fullName: "Bachelor of Arts", hi: "बीए", icon: "pen", duration: "3 years, or 4 with honours",
+    slug: "ba", degree: "ba", name: "BA", fullName: "Bachelor of Arts", icon: "pen", duration: "3 years, or 4 with honours",
     title: "BA admission, on campus, online or by distance",
     summary: "Open to every stream after Class 12. A common choice for government exam preparation, teaching and law.",
     eligibility: ["Class 12 pass in any stream", "Minimum marks set by the university", "CUET score for many central university campuses"],
@@ -135,7 +134,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I prepare for UPSC or SSC with a distance BA?", a: "Yes. These exams ask for a degree from a recognised university. Keep proof that your course was on the UGC list." }],
   }),
   degree("ug", {
-    slug: "bsc", degree: "bsc", name: "BSc", fullName: "Bachelor of Science", hi: "बीएससी", icon: "flask", duration: "3 years, or 4 with honours",
+    slug: "bsc", degree: "bsc", name: "BSc", fullName: "Bachelor of Science", icon: "flask", duration: "3 years, or 4 with honours",
     title: "BSc admission, mostly on campus",
     summary: "A science degree. Lab subjects mean the choice of online and distance courses is smaller than for BA or BCom.",
     eligibility: ["Class 12 pass with science subjects for most courses", "Mathematics for Maths, Statistics and Data Science", "CUET score for many central university campuses"],
@@ -154,7 +153,7 @@ export const courses: Course[] = [
     ],
   }),
   degree("pg", {
-    slug: "mca", degree: "mca", name: "MCA", fullName: "Master of Computer Applications", hi: "एमसीए", icon: "laptop", duration: "2 years",
+    slug: "mca", degree: "mca", name: "MCA", fullName: "Master of Computer Applications", icon: "laptop", duration: "2 years",
     title: "MCA admission, on campus, online or by distance",
     summary: "A two-year computer master's for BCA graduates, and for other graduates who studied Mathematics.",
     eligibility: ["BCA or a computer science degree", "Or another bachelor's with Mathematics in Class 12 or graduation", "Bridge courses at some universities if your degree was not in computers"],
@@ -163,7 +162,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I do MCA after BA or BCom?", a: "At some universities, yes, if you had Mathematics in Class 12 or in your degree. IGNOU, for example, adds two bridge courses." }],
   }),
   degree("pg", {
-    slug: "ma", degree: "ma", name: "MA", fullName: "Master of Arts", hi: "एमए", icon: "pen", duration: "2 years",
+    slug: "ma", degree: "ma", name: "MA", fullName: "Master of Arts", icon: "pen", duration: "2 years",
     title: "MA admission, on campus, online or by distance",
     summary: "The widest choice of online and distance courses in the UGC list, from English and Hindi to Education and Public Policy.",
     eligibility: ["Bachelor's degree in any subject for many MA courses", "A related subject for some, such as Economics or Psychology", "CUET-PG or a university test for many campus seats"],
@@ -172,7 +171,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I change my subject for an MA?", a: "Often, yes. English, History and Political Science are usually open to all graduates. The university decides." }],
   }),
   degree("pg", {
-    slug: "mcom", degree: "mcom", name: "MCom", fullName: "Master of Commerce", hi: "एमकॉम", icon: "calculator", duration: "2 years",
+    slug: "mcom", degree: "mcom", name: "MCom", fullName: "Master of Commerce", icon: "calculator", duration: "2 years",
     title: "MCom admission, on campus, online or by distance",
     summary: "Advanced accounts, finance and tax. Useful for teaching commerce and for growth in accounts roles.",
     eligibility: ["BCom or a related degree at most universities", "Any bachelor's degree at some, such as IGNOU", "Minimum marks set by the university"],
@@ -181,7 +180,7 @@ export const courses: Course[] = [
     faqs: [{ q: "MCom or MBA in Finance?", a: "MCom goes deeper into accounts and suits teaching. An MBA is broader and suits management roles. The MBA usually costs more." }],
   }),
   degree("pg", {
-    slug: "msc", degree: "msc", name: "MSc", fullName: "Master of Science", hi: "एमएससी", icon: "flask", duration: "2 years",
+    slug: "msc", degree: "msc", name: "MSc", fullName: "Master of Science", icon: "flask", duration: "2 years",
     title: "MSc admission, on campus, online or by distance",
     summary: "For science and maths graduates. Mathematics, Data Science and Computer Science are the easiest to find online.",
     eligibility: ["BSc or another degree in a related subject", "Minimum marks set by the university", "CUET-PG, IIT JAM or a university test for many campus seats"],
@@ -190,7 +189,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I do MSc after BA or BCom?", a: "Usually not in science subjects. Some Mathematics, Statistics and Data Science courses accept graduates who studied Mathematics." }],
   }),
   degree("pg", {
-    slug: "msw", degree: "msw", name: "MSW", fullName: "Master of Social Work", hi: "एमएसडब्ल्यू", icon: "people", duration: "2 years",
+    slug: "msw", degree: "msw", name: "MSW", fullName: "Master of Social Work", icon: "people", duration: "2 years",
     title: "MSW admission, on campus, online or by distance",
     summary: "For work with NGOs, hospitals, schools and government schemes. Fieldwork is part of the course in every mode.",
     eligibility: ["Bachelor's degree in any subject at most universities", "Minimum marks set by the university"],
@@ -199,7 +198,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Is fieldwork needed in a distance MSW?", a: "Yes. You do it near your home under a supervisor. Ask the university who arranges the placement." }],
   }),
   degree("pg", {
-    slug: "blis", degree: "blis", name: "BLIS", fullName: "Bachelor of Library and Information Science", hi: "बीलिस", icon: "library", duration: "1 year",
+    slug: "blis", degree: "blis", name: "BLIS", fullName: "Bachelor of Library and Information Science", icon: "library", duration: "1 year",
     title: "BLIS (BLib) admission after graduation",
     summary: "A one-year professional degree for library jobs. You need a bachelor's degree first.",
     eligibility: ["Bachelor's degree in any subject", "50% marks at IGNOU, 45% for reserved categories", "Or a library diploma or two years of library work, at IGNOU"],
@@ -208,7 +207,7 @@ export const courses: Course[] = [
     faqs: [{ q: "Can I do BLIS straight after Class 12?", a: "Not the one-year course. It needs a bachelor's degree." }],
   }),
   degree("pg", {
-    slug: "mlis", degree: "mlis", name: "MLIS", fullName: "Master of Library and Information Science", hi: "एमलिस", icon: "library", duration: "1 year",
+    slug: "mlis", degree: "mlis", name: "MLIS", fullName: "Master of Library and Information Science", icon: "library", duration: "1 year",
     title: "MLIS (MLib) admission after BLIS",
     summary: "The next step after BLIS, for college, university and research libraries.",
     eligibility: ["BLIS or BLib degree", "Minimum marks set by the university"],

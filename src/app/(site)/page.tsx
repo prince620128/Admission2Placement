@@ -52,9 +52,9 @@ export default function Home() {
       <section className="bg-platform">
         <div className="wrap grid items-center gap-x-16 gap-y-10 *:min-w-0 pt-10 pb-28 md:pt-16 md:pb-32 lg:grid-cols-[1.12fr_1fr]">
           <div>
-            <h1 className="max-w-[14ch] text-hero tracking-[-0.04em]">Find a university that UGC recognises</h1>
+            <h1 className="max-w-[14ch] text-hero">Find a university that UGC recognises</h1>
             <p className="mt-5 max-w-[50ch] text-ink-soft md:text-lg">
-              Every online and distance course on UGC&apos;s own list for {ugcSource.year}, in one search. {universities.length} universities, {programmeCount.toLocaleString("en-IN")} courses.
+              Search every online and distance course on UGC&apos;s official list for <span className="whitespace-nowrap">{ugcSource.year}</span>. {universities.length} universities, {programmeCount.toLocaleString("en-IN")} courses.
             </p>
             <div className="mt-7 max-w-xl">
               <Search large />
@@ -125,8 +125,8 @@ export default function Home() {
         <ol className="grid gap-y-8 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="group relative flex gap-5 lg:block lg:pr-8">
-              <span aria-hidden="true" className="absolute top-11 -bottom-8 left-5 w-1 bg-stamp group-last:hidden lg:top-5 lg:right-0 lg:bottom-auto lg:left-11 lg:h-1 lg:w-auto" />
-              <span aria-hidden="true" className="relative grid size-11 shrink-0 place-items-center rounded-full border-4 border-stamp bg-white font-bold">
+              <span aria-hidden="true" className="absolute top-11 -bottom-8 left-5 w-1 bg-done group-last:hidden lg:top-5 lg:right-0 lg:bottom-auto lg:left-11 lg:h-1 lg:w-auto" />
+              <span aria-hidden="true" className="relative grid size-11 shrink-0 place-items-center rounded-full border-4 border-done bg-white font-bold group-last:border-board group-last:bg-board">
                 {i + 1}
               </span>
               <div className="lg:mt-5">
@@ -183,7 +183,7 @@ export default function Home() {
             </Link>
           </div>
           <div className="card p-6 md:p-9">
-            <h2 className="text-2xl">Walk away if anyone offers this</h2>
+            <h2 className="text-2xl">Say no if anyone offers this</h2>
             <ul className="mt-6 space-y-4 text-sm">
               {redFlags.map((flag) => (
                 <li key={flag} className="flex gap-3">
@@ -233,7 +233,7 @@ function StationBoard() {
   const columns = "grid grid-cols-[1fr_5.5rem_5.5rem] items-baseline gap-x-2 sm:grid-cols-[1fr_7rem_7rem]";
   return (
     <div className="rounded-xl bg-ink p-5 text-white shadow-pop md:p-7">
-      <p aria-hidden="true" className={`${columns} border-b border-white/25 pb-3 text-xs text-white/80`}>
+      <p aria-hidden="true" className={`${columns} border-b-2 border-board/70 pb-3 text-xs text-white/85`}>
         <span>Course</span>
         <span className="text-right">Universities</span>
         <span className="text-right">Full fee from</span>
@@ -280,7 +280,7 @@ function Marksheet() {
           <li key={String(subject)} className="flex items-center gap-3 border-t border-rule py-2.5">
             <span className="flex-1">{subject}</span>
             <span className="tabular-nums">{marks}</span>
-            <span className={`chip w-24 justify-center ${keep ? "bg-done text-white" : "bg-board text-ink"}`}>{keep ? "Can carry" : "Take again"}</span>
+            <span className={`chip w-24 justify-center ${keep ? "bg-done text-white" : "bg-board text-ink"}`}>{keep ? "Keep marks" : "Take again"}</span>
           </li>
         ))}
       </ul>

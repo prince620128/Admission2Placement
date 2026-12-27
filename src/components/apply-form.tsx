@@ -124,7 +124,7 @@ export function ApplyForm({ from, course }: { from?: string; course?: string }) 
               // Keep the course they came for, if this starting point allows it.
               setProgram(startPoints.find((p) => p.id === v)?.open.find((o) => o.to === course)?.to ?? "");
             }}
-            options={startPoints.map((s) => ({ value: s.id, label: s.label, hi: s.hi }))}
+            options={startPoints.map((s) => ({ value: s.id, label: s.label }))}
           />
           {start && (
             <SelectField

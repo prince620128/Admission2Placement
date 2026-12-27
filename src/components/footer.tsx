@@ -60,7 +60,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {columns.map(([title, items]) => (
             <nav key={title} aria-label={title}>
-              <h2 className="text-sm tracking-normal">{title}</h2>
+              <h2 className="font-sans text-sm tracking-normal">{title}</h2>
               <ul className="mt-3 text-sm text-ink-soft">
                 {items.map(([href, label]) => (
                   <li key={href}>
@@ -79,7 +79,7 @@ export function Footer() {
         <div className="space-y-4 border-t border-rule py-8 md:space-y-1">
           {rows.map(([title, items]) => (
             <nav key={title} aria-label={title} className="text-sm md:grid md:grid-cols-[12rem_1fr] md:items-baseline">
-              <h2 className="text-sm tracking-normal">{title}</h2>
+              <h2 className="font-sans text-sm tracking-normal">{title}</h2>
               <ul className="flex flex-wrap gap-x-5 text-ink-soft">
                 {items.map(([href, label]) => (
                   <li key={href}>

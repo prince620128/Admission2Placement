@@ -15,7 +15,6 @@ export type ProgramSlug =
 export type Program = {
   slug: ProgramSlug;
   name: string;
-  hi: string;
   line: LineId;
   title: string;
   summary: string;
@@ -40,7 +39,6 @@ export const programs: Program[] = [
   {
     slug: "class-10",
     name: "Class 10",
-    hi: "दसवीं",
     line: "school",
     title: "Complete Class 10 through an open board",
     summary:
@@ -88,7 +86,6 @@ export const programs: Program[] = [
   {
     slug: "class-12",
     name: "Class 12",
-    hi: "बारहवीं",
     line: "school",
     title: "Clear Class 12 without starting over",
     summary:
@@ -136,7 +133,6 @@ export const programs: Program[] = [
   {
     slug: "btech",
     name: "BTech",
-    hi: "बीटेक",
     line: "engineering",
     title: "BTech admission after Class 12 or a diploma",
     summary:
@@ -175,7 +171,6 @@ export const programs: Program[] = [
   {
     slug: "mtech",
     name: "MTech",
-    hi: "एमटेक",
     line: "engineering",
     title: "MTech admission with or without GATE",
     summary: "For BTech and BE graduates who want to specialise. We help you compare GATE and non-GATE seats honestly.",
@@ -204,7 +199,6 @@ export const programs: Program[] = [
   {
     slug: "bba",
     name: "BBA",
-    hi: "बीबीए",
     line: "management",
     title: "BBA admission, regular or online",
     summary: "Open to every Class 12 stream. Study on campus, or online from a UGC-entitled university while you work.",
@@ -232,7 +226,6 @@ export const programs: Program[] = [
   {
     slug: "mba",
     name: "MBA",
-    hi: "एमबीए",
     line: "management",
     title: "MBA admission for graduates and working people",
     summary: "Any bachelor's degree can lead here. Compare full-time, executive and online MBAs by total cost, not by advertisement.",
@@ -266,7 +259,6 @@ export const programs: Program[] = [
   {
     slug: "medical-ug",
     name: "Medical UG",
-    hi: "मेडिकल यूजी",
     line: "medical",
     title: "MBBS and BDS admission through NEET-UG",
     summary: "We guide you through NEET-UG counselling: registration, choice filling, documents and dates. The seat itself comes only from official counselling.",
@@ -305,7 +297,6 @@ export const programs: Program[] = [
   {
     slug: "medical-pg",
     name: "Medical PG",
-    hi: "मेडिकल पीजी",
     line: "medical",
     title: "MD and MS admission through NEET-PG",
     summary: "For MBBS doctors. We help with counselling strategy, choice filling and paperwork for all-India and state rounds.",
@@ -340,7 +331,6 @@ export const programs: Program[] = [
   {
     slug: "ug-degrees",
     name: "BA, BCom, BSc, BCA",
-    hi: "अन्य स्नातक",
     line: "degrees",
     title: "BA, BCom, BSc and BCA admission",
     summary: "A recognised degree you can study on campus, online or by distance, and use later for an MBA, a master's or government exams.",
@@ -363,7 +353,6 @@ export const programs: Program[] = [
   {
     slug: "pg-degrees",
     name: "MA, MCom, MSc, MCA",
-    hi: "अन्य स्नातकोत्तर",
     line: "degrees",
     title: "MA, MCom, MSc and MCA admission",
     summary: "A master's degree for teaching, research or a better role. Study on campus, online or by distance where UGC allows it.",

@@ -21,18 +21,18 @@ export const lines: Record<LineId, { name: string; color: string }> = {
   degrees: { name: "Other degrees", color: "#7A4FBF" },
 };
 
-export const stations: Record<StationId, { name: string; hi: string; x: number; y: number }> = {
-  "class-10": { name: "Class 10", hi: "दसवीं", x: 90, y: 204 },
-  "class-12": { name: "Class 12", hi: "बारहवीं", x: 330, y: 204 },
-  diploma: { name: "Diploma", hi: "डिप्लोमा", x: 330, y: 78 },
-  btech: { name: "BTech", hi: "बीटेक", x: 610, y: 78 },
-  bba: { name: "BBA", hi: "बीबीए", x: 610, y: 162 },
-  "medical-ug": { name: "Medical UG", hi: "मेडिकल यूजी", x: 610, y: 246 },
-  "ug-degrees": { name: "BA, BCom, BSc", hi: "अन्य स्नातक", x: 610, y: 330 },
-  mtech: { name: "MTech", hi: "एमटेक", x: 890, y: 78 },
-  mba: { name: "MBA", hi: "एमबीए", x: 890, y: 162 },
-  "medical-pg": { name: "Medical PG", hi: "मेडिकल पीजी", x: 890, y: 246 },
-  "pg-degrees": { name: "MA, MCom, MSc", hi: "अन्य स्नातकोत्तर", x: 890, y: 330 },
+export const stations: Record<StationId, { name: string; x: number; y: number }> = {
+  "class-10": { name: "Class 10", x: 90, y: 204 },
+  "class-12": { name: "Class 12", x: 330, y: 204 },
+  diploma: { name: "Diploma", x: 330, y: 78 },
+  btech: { name: "BTech", x: 610, y: 78 },
+  bba: { name: "BBA", x: 610, y: 162 },
+  "medical-ug": { name: "Medical UG", x: 610, y: 246 },
+  "ug-degrees": { name: "BA, BCom, BSc", x: 610, y: 330 },
+  mtech: { name: "MTech", x: 890, y: 78 },
+  mba: { name: "MBA", x: 890, y: 162 },
+  "medical-pg": { name: "Medical PG", x: 890, y: 246 },
+  "pg-degrees": { name: "MA, MCom, MSc", x: 890, y: 330 },
 };
 
 export type Edge = { from: StationId; to: StationId; line: LineId; path: string };
@@ -61,7 +61,6 @@ export type OpenRoute = { to: Exclude<StationId, "diploma">; line: LineId; condi
 export type StartPoint = {
   id: StartId;
   label: string;
-  hi: string;
   /** Stations highlighted as "you are here". */
   at: StationId[];
   open: OpenRoute[];
@@ -72,7 +71,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "10-not",
     label: "10th not cleared",
-    hi: "दसवीं पास नहीं",
     at: ["class-10"],
     open: [
       {
@@ -86,7 +84,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "10-pass",
     label: "10th passed",
-    hi: "दसवीं पास",
     at: ["class-10"],
     open: [
       {
@@ -100,7 +97,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "12-not",
     label: "12th not cleared",
-    hi: "बारहवीं पास नहीं",
     at: ["class-12"],
     open: [
       {
@@ -114,7 +110,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "12-pass",
     label: "12th passed",
-    hi: "बारहवीं पास",
     at: ["class-12"],
     open: [
       { to: "btech", line: "engineering", condition: "If you studied the science subjects the college asks for." },
@@ -126,7 +121,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "diploma",
     label: "Diploma holder",
-    hi: "डिप्लोमा धारक",
     at: ["diploma"],
     open: [
       {
@@ -139,7 +133,6 @@ export const startPoints: StartPoint[] = [
   {
     id: "graduate",
     label: "Graduate",
-    hi: "स्नातक",
     at: ["btech", "bba", "medical-ug", "ug-degrees"],
     open: [
       { to: "mba", line: "management", condition: "Any bachelor's degree. Regular or online." },

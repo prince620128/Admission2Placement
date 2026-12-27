@@ -69,9 +69,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             <Crumbs items={[{ href: "/courses", name: "Courses" }, { href: `/courses#${category.id}`, name: category.name }]} current={c.name} />
             <p className="board mt-6 inline-flex items-baseline gap-2 px-4 py-1.5">
               <span className="text-lg font-bold">{c.name}</span>
-              <span lang="hi" className="text-sm font-medium">
-                {c.hi}
-              </span>
+              <span className="text-sm font-medium">{c.fullName}</span>
             </p>
             <h1 className="mt-4 max-w-[26ch] text-3xl">{c.title}</h1>
             <p className="mt-3 max-w-[64ch] text-ink-soft md:text-lg">{c.summary}</p>
