@@ -96,7 +96,7 @@ export const plans: Plan[] = [
 ];
 
 export const feeNotes = [
-  "Fees cover training only, including GST. Training fees start from ₹75,000.",
+  "Fees cover training only. Training fees start from ₹75,000.",
   "Placement charges are separate and negotiable. They depend on your performance, attendance and evaluation. Get the amount in writing before you pay.",
 ];
 

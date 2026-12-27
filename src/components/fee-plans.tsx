@@ -20,7 +20,7 @@ export function FeePlans() {
             </div>
             <p className="text-sm text-ink-soft">{p.mode}</p>
             <p className="wide mt-4 text-3xl leading-tight font-bold whitespace-nowrap">{p.fee}</p>
-            <p className="text-xs text-ink-soft">Training fee incl. GST</p>
+            <p className="text-xs text-ink-soft">Training fee</p>
             <p className="mt-4 font-semibold">{p.line}</p>
             <p className="mt-1 text-sm text-ink-soft">{p.text}</p>
             <p className={`mt-3 mb-4 flex gap-2 text-sm font-medium ${p.open ? "text-stamp" : "text-done"}`}>
