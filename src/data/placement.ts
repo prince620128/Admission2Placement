@@ -33,9 +33,3 @@ export const packageParts = [
   { name: "Joining bonus", text: "Paid once. Often returned if you leave early." },
   { name: "PF and gratuity", text: "Counted in the package, but not in your monthly bank credit." },
 ];
-
-export const placementFaqs = [
-  { q: "Do I have to take admission through you to join the training?", a: "Tell us your last exam and what you are doing now. We will say on the call which training you can join and when it starts." },
-  { q: "Which salary should I expect?", a: "It depends on the work, the city, the company and your own skills. Ask for the monthly fixed pay of students who did the same training last year, and how many students were in that group." },
-  { q: "What should I check in a job offer?", a: "The company's name and address, your role, the fixed pay, the city, the joining date and any bond. A real employer does not ask you to pay for the job." },
-];

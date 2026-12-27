@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { DM_Sans, Sora } from "next/font/google";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
-import { LeadForm } from "@/components/lead-form";
-import { Crumbs, Faqs, SectionHead, Ticks } from "@/components/page";
+import { FeePlans } from "@/components/fee-plans";
+import { Crumbs, JsonLd, SectionHead, Ticks } from "@/components/page";
 import { Panels } from "@/components/panels";
+import { TrainingForm } from "@/components/training-form";
 import { TrainingExplorer } from "@/components/training-explorer";
-import { whatsappLink } from "@/config/site";
+import { formatPhone, site, whatsappLink } from "@/config/site";
 import { courses } from "@/data/catalog/courses";
-import { fields, inWriting, packageParts, placementFaqs, stages } from "@/data/placement";
-import { journey, phases, startingPoints, trainings, yourPart } from "@/data/trainings";
-
-// This page has its own pair: a wide face for headings and a plain one for reading.
-const heading = Sora({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
-const reading = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-reading", display: "swap" });
+import { fields, inWriting, packageParts, stages } from "@/data/placement";
+import { joiningFaqs, journey, ourPart, phases, startingPoints, trainings, yourPart } from "@/data/trainings";
 
 export const metadata: Metadata = {
   title: "Training and placement",
@@ -24,7 +20,7 @@ export const metadata: Metadata = {
 export default function PlacementPage() {
   const [, , placement] = stages;
   return (
-    <div className={`${heading.variable} ${reading.variable} font-[family-name:var(--font-reading)] [&_:is(h1,h2,h3)]:font-[family-name:var(--font-heading)] [&_:is(h1,h2)]:tracking-tight`}>
+    <>
       <div className="overflow-hidden bg-ink text-white">
         <div className="wrap grid gap-x-12 gap-y-7 *:min-w-0 pt-5 max-lg:pb-8 lg:min-h-[26rem] lg:grid-cols-[1fr_1.1fr] lg:pt-0">
           <div className="lg:self-center lg:py-10">
@@ -92,41 +88,103 @@ export default function PlacementPage() {
       </section>
 
       <section id="training" className="wrap band">
-        <SectionHead title="Choose a training" text="Ask us for the length, fee and next batch of the one you like." />
+        <SectionHead title="Choose a training" text={`${trainings.length} trainings in 6 fields. Each runs for 3 to 4 months, online or in a classroom.`} />
         <TrainingExplorer />
       </section>
 
-      <section className="bg-stamp text-white">
+      <section className="bg-mist">
         <div className="wrap band">
-          <h2 className="text-section">From the first call to the job</h2>
-          <ol className="mt-9 grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
+          <SectionHead title="From first call to offer letter" />
+          <ol className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
             {journey.map((j, i) => (
-              <li key={j.name}>
-                <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-white font-bold text-stamp">
+              <li key={j.name} className="group relative">
+                <span aria-hidden="true" className="absolute top-6 right-0 left-16 h-px bg-panel group-last:hidden max-lg:hidden" />
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full border border-rule bg-white font-bold group-last:border-stamp group-last:bg-stamp group-last:text-white group-last:shadow-lift">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-lg">{j.name}</h3>
-                <p className="mt-1">{j.text}</p>
+                <h3 className="mt-5 text-lg">{j.name}</h3>
+                <p className="mt-1.5 text-ink-soft">{j.text}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-12 rounded-xl bg-white p-6 text-ink md:p-8">
-            <h3 className="text-xl">Your part in it</h3>
-            <ul className="mt-5 grid gap-6 md:grid-cols-3">
-              {yourPart.map((y) => (
-                <li key={y.name}>
-                  <p className="font-semibold">{y.name}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{y.text}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+            <section className="rounded-xl bg-board-soft p-6 md:p-9">
+              <h2 className="text-2xl">A promise from both sides</h2>
+              <p className="mt-2 text-ink-soft">We stay with you until you are placed. You do three things.</p>
+              <ul className="mt-6 space-y-5">
+                {yourPart.map((y) => (
+                  <li key={y.name} className="flex gap-4">
+                    <Icon name={y.icon} className="mt-0.5 size-6 text-done" />
+                    <div>
+                      <h3 className="text-base">{y.name}</h3>
+                      <p className="text-ink-soft">{y.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="rounded-xl border border-board bg-white p-6 md:p-9">
+              <h2 className="text-2xl">What if I am not placed?</h2>
+              <p className="mt-2 text-ink-soft">You get this in writing before you pay.</p>
+              <ul className="mt-6 space-y-5">
+                {ourPart.map((o) => (
+                  <li key={o.name} className="flex gap-4">
+                    <Icon name="shield" className="mt-0.5 size-6 text-stamp" />
+                    <div>
+                      <h3 className="text-base">{o.name}</h3>
+                      <p className="text-ink-soft">{o.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/refunds" className="mt-6 inline-flex min-h-11 items-center gap-1 font-semibold text-stamp hover:underline">
+                Read the refund policy
+                <Icon name="right" className="size-4" />
+              </Link>
+            </section>
           </div>
         </div>
       </section>
 
-      <div className="wrap band grid items-start gap-12 lg:grid-cols-[1fr_24rem] lg:gap-14">
-        <div className="space-y-14 *:min-w-0">
-          <section id="fields">
+      <section id="fees" className="wrap band">
+        <SectionHead title="Choose how you study and pay" text="The training is the same in every plan. The way you attend and the way you pay are different." />
+        <FeePlans />
+        <p className="mt-6 max-w-[80ch] text-ink-soft">These fees are for the training. Any other charge, including one for placement, must be written in your agreement before you pay.</p>
+      </section>
+
+      <section className="bg-mist">
+        <div className="wrap band">
+          <SectionHead title="Next batches and a free demo class" text="Sit in on a real class online first. We send the date, time and link on WhatsApp." />
+          <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+            <div className="card flex flex-col p-6 md:p-8">
+              <div className="flex gap-5">
+                <span className="tile">
+                  <Icon name="clock" className="size-6" />
+                </span>
+                <div>
+                  <h3 className="text-xl">New batches every month</h3>
+                  <p className="mt-1.5 text-ink-soft">Weekday and weekend batches, online and in a classroom. Ask us for this month&apos;s dates.</p>
+                </div>
+              </div>
+              <div className="mt-6">
+                <a href={whatsappLink("Hello, please send me the dates of the next training batches.")} className="btn min-h-12 px-6">
+                  Get batch dates
+                </a>
+              </div>
+            </div>
+            <div className="rounded-lg bg-ink p-6 text-white md:p-8">
+              <h3 className="text-xl">Free live demo class</h3>
+              <p className="mt-1.5 text-white/85">See how we teach before you decide.</p>
+              <a href={whatsappLink("Hello, I want a seat in the free demo class.")} className="btn-board mt-6 min-h-12 px-6">
+                Save my free seat
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap band space-y-14 *:min-w-0">
+        <section id="fields">
             <h2 className="text-section">Which degree leads to which work</h2>
             <p className="mt-2 max-w-[64ch] text-ink-soft">Still choosing a course? Start from the job.</p>
             <ul className="mt-7 grid gap-4 sm:grid-cols-2">
@@ -153,7 +211,7 @@ export default function PlacementPage() {
             </ul>
           </section>
 
-          <section id="placement">
+        <section id="placement">
             <h2 className="text-section">{placement.name}</h2>
             <p className="mt-2 max-w-[64ch] text-ink-soft">{placement.text}</p>
             <h3 className="mt-7 text-lg">What a yearly package is made of</h3>
@@ -175,21 +233,58 @@ export default function PlacementPage() {
             </p>
           </section>
 
-          <section id="in-writing" className="rounded-xl bg-board-soft p-5 md:p-9">
+        <section id="in-writing" className="rounded-xl bg-board-soft p-5 md:p-9">
             <h2 className="text-2xl">Get this in writing before you pay</h2>
             <p className="mt-2 mb-6 max-w-[60ch] text-ink-soft">Ask it of every training centre, and of us.</p>
             <Ticks items={inWriting} />
           </section>
-        </div>
-        <aside className="lg:sticky lg:top-24">
-          <LeadForm topic="training and placement" title="Ask about training" />
-        </aside>
       </div>
 
-      <section id="faqs" className="wrap">
-        <SectionHead title="Questions about training and jobs" />
-        <Faqs items={placementFaqs} />
+      <section id="faqs" className="bg-board-soft">
+        <div className="wrap band">
+          <h2 className="mb-8 text-center text-section">Questions people ask before joining</h2>
+          <div className="mx-auto max-w-4xl space-y-4">
+            {joiningFaqs.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group card">
+                <summary className="flex min-h-16 list-none items-center justify-between gap-4 px-5 py-4 font-semibold md:px-8 md:text-lg [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-mist group-open:rotate-45 group-open:bg-stamp group-open:text-white">
+                    <Icon name="plus" className="size-5" />
+                  </span>
+                </summary>
+                <p className="px-5 pb-6 text-ink-soft md:px-8">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: joiningFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       </section>
-    </div>
+
+      <section className="-mb-20 md:-mb-24 bg-ink text-white">
+        <div className="wrap band grid items-start gap-10 *:min-w-0 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2 className="max-w-[14ch] text-hero">Speak with a career counsellor</h2>
+            <p className="mt-4 max-w-[40ch] text-white/85 md:text-lg">Leave your number and we will call at the time you choose. The call is free.</p>
+            <ul className="mt-7 space-y-2 text-lg font-medium">
+              {site.phones.map((p) => (
+                <li key={p}>
+                  <a href={`tel:+91${p}`} className="flex min-h-11 items-center gap-3 hover:underline">
+                    <Icon name="phone" className="size-6 text-board" />
+                    {formatPhone(p)}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={whatsappLink("Hello, I want to know about training and placement.")} className="flex min-h-11 items-center gap-3 hover:underline">
+                  <Icon name="chat" className="size-6 text-board" />
+                  WhatsApp a counsellor
+                </a>
+              </li>
+            </ul>
+          </div>
+          <TrainingForm />
+        </div>
+      </section>
+    </>
   );
 }

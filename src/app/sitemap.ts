@@ -4,6 +4,7 @@ import { courseFor, courses } from "@/data/catalog/courses";
 import { fees } from "@/data/catalog/fees";
 import { universities } from "@/data/catalog/universities";
 import { tools } from "@/data/nav";
+import { trainings } from "@/data/trainings";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/refunds",
     ...tools.map((t) => t.href),
+    ...trainings.map((t) => `/placement/${t.slug}`),
     ...courses.map((c) => `/courses/${c.slug}`),
     ...universities.map((u) => `/university/${u.slug}`),
     // Only the course pages that search engines may index. See their generateMetadata.
