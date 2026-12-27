@@ -7,10 +7,13 @@ import { useRef } from "react";
 import { Icon } from "@/components/icon";
 import { UniversityCard } from "@/components/university-card";
 import { courses } from "@/data/catalog/courses";
-import { findUniversities, universityStates, universityTypes, type Filters } from "@/data/catalog/universities";
+import { rupees } from "@/data/catalog/fees";
+import { findUniversities, GOVERNMENT, lowestFee, universityStates, universityTypes, type Filters } from "@/data/catalog/universities";
 
 const PER_PAGE = 24;
 const degrees = courses.filter((c) => c.degree);
+const budgets = [25000, 50000, 100000, 150000, 200000, 300000];
+const types = [GOVERNMENT, ...universityTypes];
 
 /**
  * Filtering runs in the browser. The page itself is built ahead, because doing this
@@ -30,22 +33,27 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
     course: course?.degree,
     mode: ["online", "distance"].find((m) => m === text("mode")),
     state: universityStates.find((s) => s === text("state")),
-    type: universityTypes.find((t) => t === text("type")),
+    type: types.find((t) => t === text("type")),
+    max: Math.min(9999999, Math.max(0, Math.round(Number(text("max"))))) || undefined,
+    sort: text("sort") === "fee" ? "fee" : undefined,
   };
   const found = findUniversities(filters);
+  // A budget can only be checked where we have read the fee. Say how many it leaves out.
+  const unread = filters.max ? findUniversities({ ...filters, max: undefined }).filter((u) => lowestFee(u.slug, filters.course) === Infinity).length : 0;
   const pages = Math.max(1, Math.ceil(found.length / PER_PAGE));
   const page = Math.min(pages, Math.max(1, Number(text("page")) || 1));
   const shown = found.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const pageHref = (n: number) => {
-    const next = new URLSearchParams(Object.entries(filters).filter(([, v]) => v) as [string, string][]);
+    const next = new URLSearchParams(Object.entries(filters).filter(([, v]) => v).map(([k, v]): [string, string] => [k, String(v)]));
     if (n > 1) next.set("page", String(n));
     return `/universities?${next}`;
   };
-  const active = Object.values(filters).filter(Boolean).length;
+  const withoutBudget = `/universities?${new URLSearchParams(Object.entries({ ...filters, max: undefined }).filter(([, v]) => v) as [string, string][])}`;
+  const active = Object.entries(filters).filter(([k, v]) => v && k !== "sort").length;
 
   return (
     <div className="wrap grid items-start gap-8 lg:grid-cols-[17rem_1fr]">
-      <div className="card p-4 lg:sticky lg:top-24 lg:p-5">
+      <div className="card p-4 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto lg:p-5">
         <input ref={toggle} type="checkbox" id="filters" className="peer sr-only lg:hidden" />
         <label htmlFor="filters" className="flex min-h-9 items-center justify-between rounded-md font-semibold peer-checked:[&_svg]:rotate-180 peer-focus-visible:outline-3 peer-focus-visible:outline-stamp lg:hidden">
           Filters{active > 0 && ` (${active})`}
@@ -67,7 +75,14 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
           <Select name="course" label="Course" value={filters.course} options={degrees.map((c) => [c.degree!, c.name])} />
           <Select name="mode" label="Mode" value={filters.mode} options={[["online", "Online"], ["distance", "Distance"]]} />
           <Select name="state" label="State" value={filters.state} options={universityStates.map((s) => [s, s])} />
-          <Select name="type" label="Type" value={filters.type} options={universityTypes.map((t) => [t, t])} />
+          <Select name="type" label="Type" value={filters.type} options={types.map((t) => [t, t === GOVERNMENT ? "Government (central, state or open)" : t])} />
+          <Select
+            name="max"
+            label="Full fee up to"
+            value={filters.max ? String(filters.max) : undefined}
+            options={[...new Set([...budgets, filters.max ?? budgets[0]])].sort((a, b) => a - b).map((n) => [String(n), rupees(n)])}
+          />
+          <Select name="sort" label="Order" value={filters.sort} any="Most courses first" options={[["fee", "Lowest fee first"]]} />
           <button type="submit" className="btn w-full">
             Show universities
           </button>
@@ -83,8 +98,21 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
         <h2 id="count" aria-live="polite" className="mb-4 text-lg">
           {found.length} {found.length === 1 ? "university" : "universities"}
           {course && ` with ${course.name}`}
+          {filters.max && ` up to ${rupees(filters.max)}`}
           {pages > 1 && <span className="text-sm font-normal text-ink-soft">, page {page} of {pages}</span>}
         </h2>
+        {filters.max && (
+          <p className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md bg-board-soft px-4 py-3 text-sm">
+            <span className="min-w-0 flex-1 basis-72">
+              This list has only the fees we have read on official sites.{unread > 0 && ` ${unread} more ${unread === 1 ? "university fits" : "universities fit"}, but we have not read their fee yet.`} Exam and registration charges can be extra.
+            </span>
+            {unread > 0 && (
+              <Link href={withoutBudget} className="inline-flex min-h-9 items-center font-semibold text-stamp hover:underline">
+                See them all
+              </Link>
+            )}
+          </p>
+        )}
         {found.length > 0 ? (
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((u) => (
@@ -121,12 +149,12 @@ export function UniversityExplorer({ search = "" }: { search?: string }) {
   );
 }
 
-function Select({ name, label, value, options }: { name: string; label: string; value?: string; options: string[][] }) {
+function Select({ name, label, value, options, any = "Any" }: { name: string; label: string; value?: string; options: string[][]; any?: string }) {
   return (
     <label className="block">
       {label}
       <select name={name} defaultValue={value ?? ""} className="field mt-1">
-        <option value="">Any</option>
+        <option value="">{any}</option>
         {options.map(([v, text]) => (
           <option key={v} value={v}>
             {text}

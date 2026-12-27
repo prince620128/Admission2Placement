@@ -1,11 +1,8 @@
-import mark from "./logo.webp";
-import name from "./wordmark.webp";
+import full from "./logo-full.webp";
+import short from "./logo.webp";
 
+/** The large one has the tagline and is for the footer. The header has room for the name only. */
 export function Logo({ large }: { large?: boolean }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <img src={mark.src} width={mark.width} height={mark.height} alt="" className={`shrink-0 rounded-sm ${large ? "size-14" : "size-10 sm:size-11"}`} />
-      <img src={name.src} width={name.width} height={name.height} alt="Admission2Placement" className={`h-auto ${large ? "w-54" : "w-[clamp(8rem,42vw,11.75rem)]"}`} />
-    </span>
-  );
+  const file = large ? full : short;
+  return <img src={file.src} width={file.width} height={file.height} alt="Admission2Placement" className={large ? "h-auto w-64" : "h-11 w-auto sm:h-13"} />;
 }

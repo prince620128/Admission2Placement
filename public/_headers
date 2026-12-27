@@ -4,3 +4,7 @@
   Cache-Control: public,max-age=604800
 /photos/*
   Cache-Control: public,max-age=604800
+/app/*
+  Cache-Control: public,max-age=604800
+/sw.js
+  Cache-Control: no-cache

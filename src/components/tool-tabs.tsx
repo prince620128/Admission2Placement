@@ -29,7 +29,7 @@ export function ToolTabs() {
       </div>
       <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {tools
-          .filter((t) => t.group === active)
+          .filter((t) => t.group === active && !t.ownSection)
           .map((t) => (
             <li key={t.href}>
               <Link href={t.href} className="card card-link flex h-full flex-col p-4 md:p-5">

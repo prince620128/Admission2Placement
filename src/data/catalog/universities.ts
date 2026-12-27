@@ -1,3 +1,4 @@
+import { feesFor } from "./fees.ts";
 import raw from "./universities.json" with { type: "json" };
 
 /** A degree code that joins a course page to the programmes in UGC's list. */
@@ -49,15 +50,24 @@ export const modesOf = (list: UniversityProgramme[]): Mode[] => [
 export const programmesFor = (u: University, code?: string) =>
   code ? u.programmes.filter((p) => p.course === code) : u.programmes;
 
-export type Filters = { q?: string; course?: string; mode?: string; state?: string; type?: string };
+export type Filters = { q?: string; course?: string; mode?: string; state?: string; type?: string; max?: number; sort?: string };
+
+/** One choice that stands for three types. Every open university on the list was set up by a government. */
+export const GOVERNMENT = "Government";
+const government = new Set(["Central university", "State university", "Open university"]);
+
+/** The lowest full-course fee we have read, or Infinity when we have not read one. */
+export const lowestFee = (slug: string, course?: string) => Math.min(...feesFor(slug, course).flatMap((f) => f.total ?? []));
+const compareFees = (a: number, b: number) => (a === b ? 0 : a - b);
 
 /** The same filters drive the list page, course pages and "Suggest a university". */
-export function findUniversities({ q, course, mode, state, type }: Filters) {
+export function findUniversities({ q, course, mode, state, type, max, sort }: Filters) {
   const words = q?.toLowerCase().split(/\s+/).filter(Boolean) ?? [];
   return universities
     .filter((u) => {
       if (state && u.state !== state) return false;
-      if (type && u.type !== type) return false;
+      if (type && (type === GOVERNMENT ? !government.has(u.type) : u.type !== type)) return false;
+      if (max && !(lowestFee(u.slug, course) <= max)) return false;
       if (words.length) {
         const text = `${u.name} ${u.state}`.toLowerCase();
         const short = initials(u.name).toLowerCase();
@@ -65,7 +75,7 @@ export function findUniversities({ q, course, mode, state, type }: Filters) {
       }
       return programmesFor(u, course).some((p) => (mode === "online" ? p.online : mode === "distance" ? p.distance : true));
     })
-    .sort((a, b) => programmesFor(b, course).length - programmesFor(a, course).length || a.name.localeCompare(b.name));
+    .sort((a, b) => (sort === "fee" && compareFees(lowestFee(a.slug, course), lowestFee(b.slug, course))) || programmesFor(b, course).length - programmesFor(a, course).length || a.name.localeCompare(b.name));
 }
 
 /** UGC's table spells some branches in more than one way. */

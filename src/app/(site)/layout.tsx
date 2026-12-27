@@ -2,6 +2,7 @@ import { CompareTray } from "@/components/compare";
 import { ContactBar } from "@/components/contact-bar";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { OfflineReady } from "@/components/install";
 import { JsonLd } from "@/components/page";
 import { site } from "@/config/site";
 import { categories, coursesIn } from "@/data/catalog/courses";
@@ -22,6 +23,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <ContactBar />
       <CompareTray />
+      <OfflineReady />
       <JsonLd
         data={{
           "@context": "https://schema.org",

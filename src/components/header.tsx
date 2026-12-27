@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { tools } from "@/data/nav";
 import { Icon, type IconId } from "./icon";
+import { InstallButton } from "./install";
 import { Logo } from "./logo";
 import { Search } from "./search";
 
@@ -149,6 +150,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
               </li>
             ))}
           </ul>
+          <InstallButton className="mt-5" />
         </nav>
       </dialog>
     </header>

@@ -16,6 +16,7 @@ const universityWords: Record<string, string> = {
   "university-of-delhi": "du sol school of open learning",
 };
 const toolWords: Record<string, string> = {
+  "/pass-planner": "marksheet marks failed compartment credit transfer toc keep subjects",
   "/calculator": "emi loan",
   "/fake-universities": "fraud",
   "/track": "track application number",

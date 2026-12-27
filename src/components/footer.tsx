@@ -4,6 +4,7 @@ import { courses, coursesIn, type CategoryId } from "@/data/catalog/courses";
 import { ugcSource } from "@/data/catalog/universities";
 import { tools } from "@/data/nav";
 import { Icon, type IconId } from "./icon";
+import { InstallButton } from "./install";
 import { Logo } from "./logo";
 import { External } from "./page";
 
@@ -55,6 +56,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <InstallButton className="mt-5" />
           {site.address && <p className="mt-4 text-sm text-ink-soft">{site.address}</p>}
         </section>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">

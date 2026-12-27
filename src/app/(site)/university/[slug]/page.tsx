@@ -6,6 +6,7 @@ import { FeeTable } from "@/components/fee-table";
 import { Icon } from "@/components/icon";
 import { LeadForm } from "@/components/lead-form";
 import { Crumbs, External, Faqs, JsonLd, SectionHead } from "@/components/page";
+import { ShareButton } from "@/components/share-button";
 import { SectionTabs } from "@/components/section-tabs";
 import { Badge, ModeChips, UniversityCard } from "@/components/university-card";
 import { courseFor } from "@/data/catalog/courses";
@@ -84,6 +85,7 @@ export default async function UniversityPage({ params }: PageProps<"/university/
             </div>
             <div className="flex flex-wrap gap-2">
               <CompareButton slug={u.slug} name={u.name} className="bg-white" />
+              <ShareButton title={u.name} text={`${u.name}: courses, fees and UGC approval`} path={`/university/${u.slug}`} className="bg-white" />
               <a href="#enquire" className="btn">
                 Ask about admission
               </a>

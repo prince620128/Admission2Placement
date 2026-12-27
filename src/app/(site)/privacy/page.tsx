@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHead title="Privacy">
-        <p>What we collect, why, and how to have it removed. Last updated 26 December 2026.</p>
+        <p>What we collect, why, and how to have it removed. Last updated 27 December 2026.</p>
       </PageHead>
       <Prose>
         <h2>What we collect</h2>
@@ -34,8 +34,17 @@ export default function PrivacyPage() {
         <p>We accept an application only when a parent or guardian agrees. They can ask us to correct or delete it.</p>
         <h2>How long we keep it</h2>
         <p>While your application is open, and afterwards only as long as we need it for your admission or the law requires.</p>
+        <h2>Voice search and the pass planner</h2>
+        <p>
+          When you search by voice, your own browser or phone turns the sound into text. Some browsers send the sound to
+          their maker, such as Google or Apple, to do this. We never receive the sound. Marks typed in the pass planner
+          stay on your device unless you send them to us.
+        </p>
         <h2>Cookies</h2>
-        <p>Public pages do not set advertising or tracking cookies.</p>
+        <p>
+          Public pages do not set advertising or tracking cookies. Pages you open are kept on your device so that they
+          still open without internet. Clearing your browser data removes them.
+        </p>
         <h2>Your choices</h2>
         <p>
           You can ask to see, correct or delete your details, or withdraw your consent. Write to{" "}

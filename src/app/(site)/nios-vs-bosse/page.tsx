@@ -42,10 +42,13 @@ export default function BoardsPage() {
             you are aiming for, and keep its reply. We help you write that email.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/apply?from=10-not" className="btn">
+            <Link href="/pass-planner" className="btn">
+              Check my marks
+            </Link>
+            <Link href="/apply?from=10-not" className="btn-quiet">
               Apply for Class 10
             </Link>
-            <Link href="/apply?from=12-not" className="btn">
+            <Link href="/apply?from=12-not" className="btn-quiet">
               Apply for Class 12
             </Link>
           </div>

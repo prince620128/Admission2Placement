@@ -32,7 +32,7 @@ const featured = [
 ].flatMap((slug) => getUniversity(slug) ?? []);
 
 const starts: { href: string; icon: IconId; title: string; text: string }[] = [
-  { href: "/nios-vs-bosse", icon: "school", title: "10th or 12th not cleared", text: "Finish with NIOS or BOSSE and keep some subjects you passed." },
+  { href: "/pass-planner", icon: "school", title: "10th or 12th not cleared", text: "Enter your marks and see which subjects you can keep." },
   { href: "/courses#ug", icon: "certificate", title: "12th done", text: "BBA, BCA, BCom, BA and BSc, or engineering and medical." },
   { href: "/courses#pg", icon: "briefcase", title: "Graduate", text: "MBA, MCA, MA and more, also while you work." },
   { href: "/track", icon: "ticket", title: "Already applied", text: "See each step and its date with your application number." },
@@ -60,8 +60,8 @@ export default function Home() {
             </p>
             <div className="mt-7 max-w-xl">
               <Search large />
-              <ul aria-label="Quick choices" className="mt-4 flex flex-wrap gap-2">
-                {[["/courses/mba", "MBA"], ["/courses/bba", "BBA"], ["/courses/mca", "MCA"], ["/courses/class-12", "Class 12"], ["/fake-universities", "Fake universities"]].map(([href, label]) => (
+              <ul aria-label="Examples" className="mt-4 flex flex-wrap gap-2">
+                {[["/universities?course=mba&mode=online&max=200000", "Online MBA under 2 lakh"], ["/pass-planner?class=12", "Failed 12th"], ["/universities?course=bca&sort=fee", "BCA, lowest fee first"], ["/fake-universities", "Fake universities"]].map(([href, label]) => (
                   <li key={href}>
                     <Link href={href} className="inline-flex min-h-10 items-center rounded-full border border-panel bg-white px-4 text-sm font-medium hover:border-stamp hover:text-stamp">
                       {label}
@@ -158,11 +158,11 @@ export default function Home() {
             <Photo id="exam" sizes="(min-width: 64rem) 24rem, 100vw" className="mt-6 h-52 w-full rounded-lg" />
             <Marksheet />
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/nios-vs-bosse" className="btn">
-                Compare the boards
+              <Link href="/pass-planner" className="btn">
+                Check my marks
               </Link>
-              <Link href="/courses/class-12" className="btn-quiet bg-white">
-                How Class 12 works
+              <Link href="/nios-vs-bosse" className="btn-quiet bg-white">
+                Compare the boards
               </Link>
             </div>
           </div>

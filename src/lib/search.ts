@@ -1,5 +1,5 @@
 /** One thing a visitor can jump to. `also` holds other words people type for it. */
-export type SearchItem = { href: string; name: string; detail: string; kind: "course" | "university" | "tool"; also?: string };
+export type SearchItem = { href: string; name: string; detail: string; kind: "course" | "university" | "tool" | "answer"; also?: string };
 
 /** Words that do not help to tell one result from another. */
 const FILLER = new Set(["online", "distance", "course", "courses", "degree", "college", "admission", "fee", "fees", "in", "for", "of", "the", "from"]);

@@ -38,6 +38,9 @@ const paths = {
   check: "M5 12.5l4.5 4.5L19 7.5",
   print: "M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z",
   plus: "M12 5v14M5 12h14",
+  mic: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6",
+  share: "M12 15V3.5M8 7l4-4 4 4M6 11H5v10h14V11h-1",
+  download: "M12 3.5V15M8 11l4 4 4-4M5 17v4h14v-4",
 } as const;
 
 export type IconId = keyof typeof paths;

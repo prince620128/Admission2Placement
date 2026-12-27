@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: site.name,
-    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Admission2Placement: all courses, admission to placement" }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Admission2Placement: Learn, Prepare, Get Placed" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
