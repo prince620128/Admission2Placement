@@ -18,7 +18,7 @@ const universityWords: Record<string, string> = {
 const toolWords: Record<string, string> = {
   "/pass-planner": "marksheet marks failed compartment credit transfer toc keep subjects",
   "/calculator": "emi loan",
-  "/placement": "job jobs naukri career work salary package interview internship",
+  "/placement": "job jobs naukri career work salary package interview internship python java dotnet full stack developer ai devops azure cloud snowflake sap abap fico cpi salesforce servicenow oracle cyber security testing selenium",
   "/fake-universities": "fraud",
   "/track": "track application number",
   "/nios-vs-bosse": "open school board",
