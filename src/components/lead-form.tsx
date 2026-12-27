@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { requestCallback } from "@/app/actions";
 import { CheckField, FormErrors, FormMessage, SelectField, TextField, Trap } from "@/components/form";
+import { Sent } from "@/components/sent";
 import { useForm } from "@/components/use-form";
 
 /** The short form beside a course or university. It saves a call request with the topic attached. */
@@ -11,10 +12,10 @@ export function LeadForm({ topic, title = "Talk to a counsellor" }: { topic: str
   return (
     <section id="enquire" className="card p-5">
       {state.result ? (
-        <div role="status">
+        <Sent>
           <h2 className="text-xl">Request sent</h2>
           <p className="mt-2 text-sm text-ink-soft">We will call you about {topic} at the time you chose.</p>
-        </div>
+        </Sent>
       ) : (
         <FormErrors value={state.errors ?? {}}>
           <h2 className="text-xl">{title}</h2>

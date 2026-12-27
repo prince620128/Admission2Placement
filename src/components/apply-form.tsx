@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { submitApplication } from "@/app/actions";
 import { CheckField, ChoiceField, FormErrors, FormMessage, SelectField, TextArea, TextField, Trap } from "@/components/form";
+import { Sent } from "@/components/sent";
 import { useForm } from "@/components/use-form";
 import { startPoints, stations } from "@/data/routes";
 import { states } from "@/data/states";
@@ -263,7 +264,7 @@ export function ApplyForm({ from, course }: { from?: string; course?: string }) 
 function Done({ number }: { number: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div role="status" className="max-w-2xl">
+    <Sent className="max-w-2xl">
       <h2 className="text-2xl">Application sent</h2>
       <p className="mt-3">Save this number. You need it, with your mobile number, to check your status.</p>
       <p className="board my-6 inline-block px-6 py-4 text-2xl font-bold tracking-wide select-all">{number}</p>
@@ -290,6 +291,6 @@ function Done({ number }: { number: string }) {
         A counsellor contacts you in the way and at the time you chose. Keep your marksheets ready. Do not pay anyone
         until you have our written fee and the college&apos;s details.
       </p>
-    </div>
+    </Sent>
   );
 }

@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { requestCallback } from "@/app/actions";
 import { CheckField, ChoiceField, FormErrors, FormMessage, TextArea, TextField, Trap } from "@/components/form";
+import { Sent } from "@/components/sent";
 import { useForm } from "@/components/use-form";
 
 export function CallbackForm() {
   const { state, pending, formProps } = useForm(requestCallback);
   if (state.result) {
     return (
-      <div role="status" className="max-w-xl">
+      <Sent className="max-w-xl">
         <h2 className="text-xl">Request sent</h2>
         <p className="mt-2">We will contact you in the way and at the time you chose.</p>
-      </div>
+      </Sent>
     );
   }
   return (
