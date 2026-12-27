@@ -6,6 +6,7 @@ import { fees } from "../src/data/catalog/fees.ts";
 import { modeFacts, overviews } from "../src/data/catalog/overviews.ts";
 import { findUniversities, getUniversity, programmesFor, specialisationsFor, universities } from "../src/data/catalog/universities.ts";
 import { checklist } from "../src/data/checklist.ts";
+import { fields, inWriting, packageParts, placementFaqs, stages } from "../src/data/placement.ts";
 import { courseWords, searchIndex } from "../src/data/search-index.ts";
 import { siteFaqs } from "../src/data/faqs.ts";
 import { programs } from "../src/data/programs.ts";
@@ -82,8 +83,13 @@ test("EMI and payback", () => {
   assert.equal(payback(12000, 0), null);
 });
 
+test("every field of work points to courses that exist", () => {
+  const slugs = new Set(courses.map((c) => c.slug));
+  for (const f of fields) for (const slug of f.courses) assert.ok(slugs.has(slug), slug);
+});
+
 test("new content makes no banned promises", () => {
-  const text = JSON.stringify([courses, overviews, modeFacts, siteFaqs, checklist]).toLowerCase();
+  const text = JSON.stringify([courses, overviews, modeFacts, siteFaqs, checklist, stages, fields, inWriting, packageParts, placementFaqs]).toLowerCase();
   for (const phrase of ["100%", "assured", "guaranteed admission", "direct admission", "lowest fee guarantee", "no. 1", "best university"]) assert.ok(!text.includes(phrase), phrase);
 });
 

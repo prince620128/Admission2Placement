@@ -8,7 +8,7 @@ const text = Poppins({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: admission routes from Class 10 to MBA`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: admission, training and placement`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {
     type: "website",

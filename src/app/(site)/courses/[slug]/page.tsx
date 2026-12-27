@@ -225,6 +225,11 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           <section id="careers">
             <h2 className="mb-4 text-2xl">After {c.name}</h2>
             <Ticks items={c.after} />
+            {c.category !== "school" && (
+              <Link href="/placement" className="btn-quiet mt-6">
+                Training and placement help
+              </Link>
+            )}
           </section>
         </div>
 

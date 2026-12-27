@@ -37,6 +37,9 @@ test("people who did not pass school are taken to the planner", () => {
 test("help pages are found by what people call them", () => {
   goes("farzi university", "/fake-universities");
   goes("mera status", "/track");
+  for (const said of ["naukri chahiye", "मुझे नौकरी चाहिए", "job"]) goes(said, "/placement");
+  assert.equal(top("placement training").href, "/placement");
+  goes("mba ke baad job", "/universities?course=mba");
 });
 
 test("a university name still wins over the place inside it", () => {

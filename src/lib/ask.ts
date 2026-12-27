@@ -26,7 +26,7 @@ const HINDI: [string, string][] = Object.entries({
   ऑनलाइन: "online", डिस्टेंस: "distance", दूरस्थ: "distance", पत्राचार: "distance",
   हजार: "hazar", लाख: "lakh", एक: "ek", दो: "do", तीन: "teen", चार: "char", पांच: "paanch", पाँच: "paanch", डेढ: "dedh", ढाई: "dhai", दस: "das", बीस: "bees", तीस: "tees", चालीस: "chalis", पचास: "pachas",
   फेल: "fail", फैल: "fail", असफल: "fail", पास: "pass", नहीं: "nahi", बाद: "baad", दसवीं: "10th", दसवी: "10th", बारहवीं: "12th", बारहवी: "12th", वीं: "th", वी: "th", मैट्रिक: "matric", इंटर: "inter", क्लास: "class", कक्षा: "class", ग्रेजुएशन: "graduation",
-  सस्ता: "sasta", सस्ती: "sasta", सस्ते: "sasta", फर्जी: "fake", नकली: "fake", फेक: "fake", सरकारी: "sarkari", प्राइवेट: "private", यूनिवर्सिटी: "university", विश्वविद्यालय: "university", कॉलेज: "college", फीस: "fees", स्टेटस: "status", किस्त: "emi", ईएमआई: "emi", लोन: "loan",
+  सस्ता: "sasta", सस्ती: "sasta", सस्ते: "sasta", फर्जी: "fake", नकली: "fake", फेक: "fake", सरकारी: "sarkari", प्राइवेट: "private", यूनिवर्सिटी: "university", विश्वविद्यालय: "university", कॉलेज: "college", फीस: "fees", स्टेटस: "status", किस्त: "emi", नौकरी: "naukri", जॉब: "job", प्लेसमेंट: "placement", ट्रेनिंग: "training", सैलरी: "salary", पैकेज: "package", इंटरव्यू: "interview", ईएमआई: "emi", लोन: "loan",
   राजस्थान: "rajasthan", बिहार: "bihar", झारखंड: "jharkhand", "उत्तर प्रदेश": "uttar pradesh", यूपी: "uttar pradesh", "मध्य प्रदेश": "madhya pradesh", एमपी: "madhya pradesh", दिल्ली: "delhi", हरियाणा: "haryana", पंजाब: "punjab", गुजरात: "gujarat", महाराष्ट्र: "maharashtra", उत्तराखंड: "uttarakhand", छत्तीसगढ: "chhattisgarh", "पश्चिम बंगाल": "west bengal", बंगाल: "west bengal", कर्नाटक: "karnataka", तमिलनाडु: "tamil nadu", केरल: "kerala", असम: "assam", ओडिशा: "odisha", तेलंगाना: "telangana", "आंध्र प्रदेश": "andhra pradesh", "हिमाचल प्रदेश": "himachal pradesh",
   पटना: "patna", रांची: "ranchi", लखनऊ: "lucknow", जयपुर: "jaipur", मुंबई: "mumbai", पुणे: "pune", कोलकाता: "kolkata", भोपाल: "bhopal", इंदौर: "indore", नोएडा: "noida", बेंगलुरु: "bengaluru", बैंगलोर: "bangalore", चेन्नई: "chennai", हैदराबाद: "hyderabad",
   में: "me", मे: "me", के: "ke", का: "ka", की: "ki", को: "ko", से: "se", कम: "kam", अंदर: "andar", तक: "tak", है: "hai", हूं: "hu", हूँ: "hu", हो: "ho", गया: "gaya", गई: "gayi", करना: "karna", चाहिए: "chahiye", मुझे: "mujhe", और: "aur", सबसे: "sabse", वाला: "wala", वाली: "wali", क्या: "kya", करूं: "karu", करें: "kare",
@@ -61,7 +61,7 @@ const PLACES: Record<string, string> = {
 const COUNT: Record<string, number> = { ek: 1, one: 1, do: 2, two: 2, teen: 3, three: 3, char: 4, four: 4, paanch: 5, panch: 5, five: 5, dedh: 1.5, dhai: 2.5, das: 10, ten: 10, bees: 20, twenty: 20, tees: 30, thirty: 30, chalis: 40, forty: 40, pachas: 50, fifty: 50 };
 
 const SMALL = new Set(
-  "in for of the a an from with to and or i me my is are am want need find show best top good near course courses degree admission fee fees college colleges universities under below within less than upto up max budget around about rs rupees inr which what how can get karna ke ka ki ko se kam andar tak hai hu ho gaya gayi chahiye mujhe aur sabse wala wali kya karu kare mein main please university".split(" "),
+  "in for of the a an from with to and or i me my is are am want need find show best top good near course courses degree admission fee fees college colleges universities under below within less than upto up max budget around about rs rupees inr which what how can get karna ke ka ki ko se kam andar tak hai hu ho gaya gayi chahiye mujhe aur sabse wala wali kya karu kare mein main please university after baad with sath saath liye".split(" "),
 );
 
 export type Understood = { href: string; title: string; detail: string; kind: "help" | "list" };
@@ -104,6 +104,9 @@ export function understand(typed: string, states: string[]): { answer: Understoo
 
   const course = COURSES.find((c) => has(c.words));
   if (course) text = text.replace(course.words, " ");
+  const work = / (jobs?|naukri|placements?|training|salary|package|interview|internship|career) /;
+  if (!course && has(work)) return help("/placement", "Training and placement", "Get trained for work, then placed");
+  text = text.replace(work, " ");
   const mode = has(/ (online|ghar se|from home|at home) /) ? "online" : has(/ (distance|correspondence|open) /) ? "distance" : undefined;
   text = text.replace(/ (online|ghar se|from home|at home|distance|correspondence) /, " ");
   const cheap = has(/ (cheap|cheapest|lowest|sasta|saste|sasti|affordable) /);

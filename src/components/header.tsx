@@ -68,6 +68,9 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
           <Link href="/universities" aria-current={top("/universit")} className={item}>
             Universities
           </Link>
+          <Link href="/placement" aria-current={top("/placement")} className={item}>
+            Placement
+          </Link>
           <details className="group relative" onToggle={(e) => e.currentTarget.open && closeMenus(e.currentTarget)}>
             <summary className={`${item} list-none [&::-webkit-details-marker]:hidden`}>
               Tools

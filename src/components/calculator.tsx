@@ -48,7 +48,7 @@ export function Calculator() {
           <span className="mt-2 block text-sm">Uses the full cost from the EMI box, with interest.</span>
         </output>
         <p className="mt-3 text-xs text-ink-soft">
-          Use a salary rise you have seen in your own company or in real job posts. Nobody can promise one, and neither do we.
+          Use a salary rise you have seen in your own company or in real job posts, not one from an advertisement.
         </p>
       </section>
     </div>

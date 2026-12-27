@@ -15,6 +15,7 @@ import { courseCards } from "@/data/catalog/cards";
 import { fees } from "@/data/catalog/fees";
 import { getUniversity, programmeCount, ugcSource, universities } from "@/data/catalog/universities";
 import { siteFaqs } from "@/data/faqs";
+import { stages } from "@/data/placement";
 import { checks, redFlags } from "@/data/verify";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -35,7 +36,7 @@ const starts: { href: string; icon: IconId; title: string; text: string }[] = [
   { href: "/pass-planner", icon: "school", title: "10th or 12th not cleared", text: "See which subjects you can keep." },
   { href: "/courses#ug", icon: "certificate", title: "12th done", text: "BBA, BCA, BCom, BTech and more." },
   { href: "/courses#pg", icon: "briefcase", title: "Graduate", text: "MBA, MCA and more, while you work." },
-  { href: "/track", icon: "ticket", title: "Already applied", text: "See each step and its date." },
+  { href: "/placement", icon: "people", title: "Looking for a job", text: "Training and placement help." },
 ];
 
 const steps = [
@@ -99,7 +100,9 @@ export default function Home() {
         <CourseExplorer categories={courseCards} start="ug" />
       </section>
 
-      <section className="wrap pb-16 md:pb-24">
+      <JobPath />
+
+      <section className="wrap band">
         <SectionHead title="Boards and universities you can choose" text="Open one to see its courses, rules and fees. A logo here helps you find the name. It does not mean a tie-up." />
         <LogoWall />
       </section>
@@ -126,7 +129,7 @@ export default function Home() {
       </section>
 
       <section className="wrap band">
-        <SectionHead title="How it works" text="Four stops from your last exam to your admission." />
+        <SectionHead title="How it works" text="Four stops from your last exam to your admission. Training and placement come next." />
         <ol className="grid gap-y-8 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.title} className="group relative flex gap-5 lg:block lg:pr-8">
@@ -208,7 +211,7 @@ export default function Home() {
       <section className="wrap band grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-14">
         <div>
           <SectionHead title="Common questions" href="/faqs" link="All questions" />
-          <Faqs items={[siteFaqs[0].items[0], siteFaqs[0].items[1], siteFaqs[1].items[2], siteFaqs[2].items[0], siteFaqs[3].items[1], siteFaqs[0].items[3]]} />
+          <Faqs items={[siteFaqs[0].items[0], siteFaqs[0].items[4], siteFaqs[0].items[1], siteFaqs[1].items[2], siteFaqs[2].items[0], siteFaqs[3].items[1], siteFaqs[0].items[3]]} />
         </div>
         <LeadForm topic="an admission" />
       </section>
@@ -231,6 +234,46 @@ export default function Home() {
         </div>
       </section>
     </>
+  );
+}
+
+/** What happens after admission, as the next stations on the same line. */
+function JobPath() {
+  return (
+    <section className="bg-stamp text-white">
+      <div className="wrap band grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <h2 className="max-w-[18ch] text-section">From admission to your first job</h2>
+          <p className="mt-3 max-w-[50ch] md:text-lg">A degree alone does not get you hired. After admission we train you for work and help you get placed.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/placement" className="btn-board">
+              Training and placement
+            </Link>
+            <Link href="/placement#enquire" className="btn-light">
+              Request a call
+            </Link>
+          </div>
+        </div>
+        <ol>
+          {stages.map((s, i) => (
+            <li key={s.id} className="group relative flex gap-5 pb-8 last:pb-0">
+              <span aria-hidden="true" className="absolute top-11 bottom-0 left-5 w-1 bg-white/40 group-last:hidden" />
+              <span aria-hidden="true" className="relative grid size-11 shrink-0 place-items-center rounded-full border-4 border-white bg-stamp font-bold group-last:border-board group-last:bg-board group-last:text-ink">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-xl">
+                  <Link href={s.href} className="hover:underline">
+                    {s.name}
+                  </Link>
+                </h3>
+                <p className="mt-0.5 max-w-[48ch]">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 

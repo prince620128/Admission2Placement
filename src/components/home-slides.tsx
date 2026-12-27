@@ -4,8 +4,10 @@ import { courseCards } from "@/data/catalog/cards";
 import { fakeSource, fakeUniversities } from "@/data/catalog/fake-universities";
 import { feeRange, fees, rupees } from "@/data/catalog/fees";
 import { logoFor } from "@/data/catalog/logos";
+import { stages } from "@/data/placement";
 import { Carousel } from "./carousel";
 import { Icon } from "./icon";
+import { Panels, type Panel } from "./panels";
 
 const fakeCount = fakeUniversities.reduce((n, s) => n + s.names.length, 0);
 /** Names that sound real, one from each of these states. */
@@ -18,8 +20,8 @@ const fakeExamples = ["Uttar Pradesh", "Delhi", "Andhra Pradesh", "Karnataka"].f
 const boardRows = ["mba", "mca", "bba", "bca", "bcom"].map((slug) => ({ ...courseCards.flatMap((c) => c.courses).find((c) => c.slug === slug)!, fee: feeRange(slug)?.min }));
 const feesFrom = new Set(fees.map((f) => f.university)).size;
 
-/** Stages of study, each a photo that opens its courses. The people are from free photos, so the names on them are stages, never people. */
-const stages = [
+/** Stages of study, each a photo that opens its courses. */
+const studies: Panel[] = [
   { photo: "exam", name: "Class 10", href: "/courses/class-10", at: "45% 50%" },
   { photo: "classroom", name: "Class 12", href: "/courses/class-12", at: "50% 20%" },
   { photo: "library", name: "Graduation", href: "/courses#ug", at: "50% 30%" },
@@ -35,6 +37,23 @@ export function HomeSlides() {
       label="Start here"
       slides={[
         {
+          title: "Admission, training and placement",
+          body: (
+            <Slide
+              title={
+                <>
+                  Admission, training and <span className={accent}>placement</span>.
+                </>
+              }
+              text="All three in one place. Join the right course, get trained for the work you want, and get placed with our help."
+              href="/placement"
+              link="Training and placement"
+            >
+              <Panels wide items={stages} />
+            </Slide>
+          ),
+        },
+        {
           title: "From Class 10 to MBA, see every step first",
           body: (
             <Slide
@@ -47,7 +66,7 @@ export function HomeSlides() {
               href="/route-map"
               link="See my route"
             >
-              <Stages />
+              <Panels items={studies} />
             </Slide>
           ),
         },
@@ -119,31 +138,6 @@ function Slide({ title, text, href, link, children }: { title: ReactNode; text: 
       </div>
       {children}
     </div>
-  );
-}
-
-function Stages() {
-  return (
-    <ul className="flex h-full min-h-52 gap-1.5 px-3 sm:min-h-72 lg:px-7">
-      {stages.map((s, i) => (
-        <li key={s.photo} className={`relative min-w-0 flex-1 -skew-x-6 overflow-hidden bg-stamp-dark transition-[flex-grow] duration-300 focus-within:grow-[1.9] hover:grow-[1.9] motion-reduce:transition-none ${i % 2 ? "max-sm:hidden" : ""}`}>
-          <img
-            src={`/photos/${s.photo}-panel.webp`}
-            alt=""
-            width={560}
-            height={853}
-            loading={i % 2 ? "lazy" : "eager"}
-            decoding="async"
-            style={{ objectPosition: s.at }}
-            className="absolute inset-y-0 -left-8 h-full w-[calc(100%+4rem)] max-w-none skew-x-6 object-cover"
-          />
-          <span aria-hidden="true" className="absolute inset-y-0 right-0 w-20 bg-linear-to-l from-ink/90 to-transparent" />
-          <Link href={s.href} className="absolute inset-0 flex justify-end pt-4 pr-2 text-sm font-semibold tracking-wide focus-visible:-outline-offset-4 focus-visible:outline-board sm:text-base">
-            <span className="rotate-180 text-right [writing-mode:vertical-rl]">{s.name}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 

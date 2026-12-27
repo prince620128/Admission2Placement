@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Our proof: what you get in writing",
-  description: "What we give you in writing at each step, and confirmed admissions published only with the student's consent.",
+  description: "What we give you in writing at each step, and confirmed admissions and placements published only with the student's consent.",
   alternates: { canonical: "/proof" },
 };
 
@@ -20,6 +20,7 @@ const promises = [
   { step: "Before you decide", gives: "Our service fee and refund terms in writing" },
   { step: "When you pay a board or college", gives: "The payment goes to it directly, and it gives you the receipt" },
   { step: "When the form is submitted", gives: "A copy of the form and the board's or college's reference number" },
+  { step: "Before you join a training", gives: "Its length, full fee, refund rule and placement terms in writing" },
   { step: "When admission is confirmed", gives: "The official confirmation, which you can check with the institution" },
 ];
 
@@ -93,7 +94,7 @@ export default async function ProofPage() {
       </section>
 
       <section className="wrap mt-20">
-        <h2 className="text-2xl">Confirmed admissions</h2>
+        <h2 className="text-2xl">Confirmed admissions and placements</h2>
         {stories.length > 0 ? (
           <ul className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {stories.map((s) => (
@@ -108,7 +109,7 @@ export default async function ProofPage() {
           </ul>
         ) : (
           <p className="mt-4 max-w-prose">
-            We list an admission here only after it is confirmed and the student agrees in writing. None are listed yet. We
+            We list an admission or a job here only after it is confirmed and the student agrees in writing. None are listed yet. We
             will not fill this space with stock photos or made-up reviews.
           </p>
         )}

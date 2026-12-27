@@ -4,10 +4,11 @@ export const siteFaqs: { group: string; items: Faq[] }[] = [
   {
     group: "About us",
     items: [
-      { q: "Is Admission2Placement a university or a board?", a: "No. We guide students and help with applications. The board or university gives admission, holds exams and issues the certificate." },
+      { q: "Is Admission2Placement a university or a board?", a: "No. We guide students, help with applications, and offer training and placement. The board or university gives admission, holds exams and issues the certificate." },
       { q: "Do you charge for counselling?", a: "Sending an application is free. If you want us to handle the admission work, we give you our fee and refund terms in writing before you decide." },
       { q: "Are the universities on this site your partners?", a: "No. They are here because UGC lists them for the 2026-27 session. A listing here is not a tie-up and not an advertisement." },
-      { q: "Can you guarantee admission or a job?", a: "No. Nobody can honestly promise either. We help you choose a genuine course and complete the process correctly." },
+      { q: "Can you guarantee admission or a job?", a: "The board or university decides admission, so nobody can promise it. For training and placement, we give you our terms in writing before you pay. Read them and keep them." },
+      { q: "Do you help with jobs too?", a: "Yes. Besides admission, we run training and help students get placed. Tell us the work you want on the training and placement page, and we will call you." },
     ],
   },
   {

@@ -32,7 +32,7 @@ const rows: [string, Links][] = [
 export function Footer() {
   const contact: { href: string; icon: IconId; text: string }[] = [
     ...site.phones.map((p) => ({ href: `tel:+91${p}`, icon: "phone" as const, text: formatPhone(p) })),
-    ...(site.whatsapp ? [{ href: whatsappLink("Hello, I need help with an admission."), icon: "chat" as const, text: "WhatsApp" }] : []),
+    ...(site.whatsapp ? [{ href: whatsappLink("Hello, I need help with admission, training or placement."), icon: "chat" as const, text: "WhatsApp" }] : []),
     ...(site.email ? [{ href: `mailto:${site.email}`, icon: "mail" as const, text: site.email }] : []),
   ];
   return (
@@ -40,7 +40,7 @@ export function Footer() {
       <div className="wrap grid gap-x-10 gap-y-12 py-14 lg:grid-cols-[1.25fr_2.6fr] lg:py-16">
         <section aria-labelledby="contact-us">
           <Logo large />
-          <p className="mt-4 max-w-[38ch] text-sm text-ink-soft">Recognised admission routes from Class 10 to MBA, with the official source beside every figure.</p>
+          <p className="mt-4 max-w-[38ch] text-sm text-ink-soft">Admission from Class 10 to MBA, then training and placement, with the official source beside every figure.</p>
           <h2 id="contact-us" className="sr-only">
             Contact us
           </h2>
@@ -99,7 +99,7 @@ export function Footer() {
       <div className="wrap">
         <div className="space-y-3 border-t border-rule py-8 text-xs text-ink-soft">
           <p className="max-w-[110ch]">
-            {site.name} guides students and helps with applications. We are not a board, university or government office, and
+            {site.name} guides students, helps with applications, and offers training and placement. We are not a board, university or government office, and
             we do not issue certificates. University and course details come from the <External href={ugcSource.url}>UGC list for {ugcSource.year}</External>,
             read on {ugcSource.checkedOn}. A listing is not a tie-up. Lists change, so check the official site before you pay.
           </p>

@@ -4,7 +4,7 @@ import { Icon } from "./icon";
 
 /** Call, message and apply: always one tap away. */
 export function ContactBar() {
-  const chat = site.whatsapp && whatsappLink("Hello, I need help with an admission.");
+  const chat = site.whatsapp && whatsappLink("Hello, I need help with admission, training or placement.");
   return (
     <>
       <nav aria-label="Contact" className="no-print fixed inset-x-0 bottom-0 z-20 grid h-14 grid-cols-3 border-t border-rule bg-white text-xs font-semibold md:hidden">

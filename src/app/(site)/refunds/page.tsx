@@ -8,7 +8,7 @@ export default function RefundsPage() {
   return (
     <>
       <PageHead title="Fees and refunds">
-        <p>Who you pay, and what you should have in your hand before you do. Last updated 26 December 2026.</p>
+        <p>Who you pay, and what you should have in your hand before you do. Last updated 27 December 2026.</p>
       </PageHead>
       <Prose>
         <h2>Sending an application</h2>
@@ -21,7 +21,7 @@ export default function RefundsPage() {
         <h2>Our service fee</h2>
         <p>
           Before you decide, we give you the amount, what it covers and when it can be refunded, in writing. If you do not
-          have this in writing, do not pay.
+          have this in writing, do not pay. This also applies to training and placement.
         </p>
         <h2>Receipts</h2>
         <p>You get a receipt for every payment to us. If anyone collects money in our name without one, call us.</p>

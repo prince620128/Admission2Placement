@@ -1,6 +1,7 @@
 import type { IconId } from "../components/icon.tsx";
 
 export const tools: { href: string; name: string; text: string; icon: IconId; group: "before" | "after"; /** The home page already has a section for it. */ ownSection?: boolean }[] = [
+  { href: "/placement", name: "Training and placement", text: "Get trained for work, then placed.", icon: "people", group: "after", ownSection: true },
   { href: "/pass-planner", name: "Pass planner", text: "Failed 10th or 12th? See which subjects you can keep.", icon: "certificate", group: "before" },
   { href: "/suggest", name: "Find my university", text: "Answer five questions and get a list that fits.", icon: "spark", group: "before" },
   { href: "/compare", name: "Compare universities", text: "Put up to three side by side.", icon: "compare", group: "before" },

@@ -32,7 +32,7 @@ export function LeadForm({ topic, title = "Talk to a counsellor" }: { topic: str
             </SelectField>
             <div className="text-xs">
               <CheckField name="consent">
-                Call me about this course. See the{" "}
+                Call me about this. See the{" "}
                 <Link href="/privacy" className="link">
                   privacy page
                 </Link>

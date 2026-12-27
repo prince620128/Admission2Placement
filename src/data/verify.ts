@@ -47,5 +47,6 @@ export const redFlags = [
   "A certificate without an exam, or with an old date",
   "Fees sent to a person's own account or UPI",
   "No receipt, or a promise to \"send it later\"",
+  "A job or salary promised by word of mouth, with nothing in writing",
   "Pressure to pay today to hold a seat",
 ];

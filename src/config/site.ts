@@ -3,7 +3,7 @@ export const site = {
   name: "Admission2Placement",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   description:
-    "See every recognised admission route from Class 10 to MBA, apply online, and check your application status with a number.",
+    "Find a recognised course from Class 10 to MBA, apply online, then get training and placement help for your first job.",
   phones: ["6201285859", "7004054302"],
   whatsapp: "6201285859",
   email: "info@admission2placement.com",
