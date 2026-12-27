@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* Navy, gold and green are the logo's own colours. */
+  /* Navy, blue and purple are the logo's own colours. Blue is for actions, purple for what is done, lilac to point something out. */
   --color-*: initial;
   --color-white: #ffffff;
-  --color-ink: #04164a;
+  --color-ink: #061b47;
   --color-ink-soft: #3b4766;
-  --color-stamp: #0b3b91;
-  --color-stamp-dark: #072a6b;
-  --color-board: #f0bf4c;
-  --color-board-soft: #fcf3dc;
+  --color-stamp: #1c50d4;
+  --color-stamp-dark: #143ba3;
+  --color-board: #cbc2ff;
+  --color-board-soft: #f2efff;
   --color-platform: #eef3fb;
   --color-mist: #f6f9fd;
   --color-panel: #d8e2f3;
   --color-rule: #dfe6f1;
   --color-field: #74809d;
-  --color-school: #94600f;
+  --color-school: #8a3aa6;
   --color-engineering: #1769b5;
-  --color-management: #046b4c;
+  --color-management: #0a6796;
   --color-medical: #c22f38;
-  --color-degrees: #6a55a8;
+  --color-degrees: #5b3fe6;
   --color-error: #b3161f;
-  --color-done: #046b4c;
+  --color-done: #5b3fe6;
 
   --font-sans: var(--font-text), system-ui, sans-serif;
   --font-display: var(--font-heading), Georgia, serif;
@@ -32,7 +32,7 @@
   --radius-lg: 1rem;
   --radius-xl: 1.75rem;
   --shadow-card: 0 1px 2px rgb(4 22 74 / 0.04), 0 10px 24px -14px rgb(4 22 74 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(4 22 74 / 0.04), 0 18px 36px -16px rgb(11 59 145 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(4 22 74 / 0.04), 0 18px 36px -16px rgb(28 80 212 / 0.28);
   --shadow-pop: 0 20px 48px -16px rgb(4 22 74 / 0.32);
   --breakpoint-xs: 26rem;
 
@@ -254,11 +254,11 @@
 select.field {
   padding-right: 2.25rem;
   appearance: none;
-  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b3b91' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
+  background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c50d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.125rem;
   text-overflow: ellipsis;
 }
 
-/* The gold platform board. Used only for "you are here". */
+/* The lilac platform board. Used only for "you are here". */
 @utility board {
   background: var(--color-board);
   color: var(--color-ink);

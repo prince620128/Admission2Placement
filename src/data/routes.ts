@@ -16,9 +16,9 @@ export type StationId =
 export const lines: Record<LineId, { name: string; color: string }> = {
   school: { name: "School", color: "#B62A6B" },
   engineering: { name: "Engineering", color: "#0F6FBF" },
-  management: { name: "Management", color: "#0A7355" },
+  management: { name: "Management", color: "#1B2F7A" },
   medical: { name: "Medical", color: "#C8252F" },
-  degrees: { name: "Other degrees", color: "#7A4FBF" },
+  degrees: { name: "Other degrees", color: "#6D4AF0" },
 };
 
 export const stations: Record<StationId, { name: string; x: number; y: number }> = {
