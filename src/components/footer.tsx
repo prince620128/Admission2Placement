@@ -38,7 +38,7 @@ export function Footer() {
     <footer className="mt-20 border-t border-rule bg-mist pb-20 md:mt-24 md:pb-0">
       <div className="wrap grid gap-x-10 gap-y-12 py-14 lg:grid-cols-[1.25fr_2.6fr] lg:py-16">
         <section aria-labelledby="contact-us">
-          <Logo />
+          <Logo large />
           <p className="mt-4 max-w-[38ch] text-sm text-ink-soft">Recognised admission routes from Class 10 to MBA, with the official source beside every figure.</p>
           <h2 id="contact-us" className="sr-only">
             Contact us

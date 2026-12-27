@@ -1,13 +1,11 @@
-export function Logo() {
+import mark from "./logo.webp";
+import name from "./wordmark.webp";
+
+export function Logo({ large }: { large?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <svg viewBox="0 0 64 64" className="size-9 shrink-0" aria-hidden="true">
-        <rect width="64" height="64" rx="12" fill="#2b3fd0" />
-        <path d="M12 46h12l16-28h12" fill="none" stroke="#ffd21f" strokeWidth="8" strokeLinejoin="round" />
-        <circle cx="14" cy="46" r="7" fill="#fff" />
-        <circle cx="50" cy="18" r="7" fill="#fff" />
-      </svg>
-      <span className="text-base font-bold tracking-tight sm:text-lg">Admission2Placement</span>
+      <img src={mark.src} width={mark.width} height={mark.height} alt="" className={`shrink-0 rounded-sm ${large ? "size-14" : "size-10 sm:size-11"}`} />
+      <img src={name.src} width={name.width} height={name.height} alt="Admission2Placement" className={`h-auto ${large ? "w-54" : "w-[clamp(8rem,42vw,11.75rem)]"}`} />
     </span>
   );
 }

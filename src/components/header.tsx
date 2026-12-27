@@ -94,7 +94,7 @@ export function Header({ menu }: { menu: MenuCategory[] }) {
         <button type="button" aria-label="Search" onClick={() => finder.current?.showModal()} className="grid size-11 place-items-center rounded-md hover:bg-platform">
           <Icon name="search" className="size-5.5" />
         </button>
-        <Link href="/track" className="hidden min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap hover:bg-platform xl:flex">
+        <Link href="/track" className="hidden min-h-11 items-center rounded-md px-3 text-sm font-medium whitespace-nowrap hover:bg-platform min-[84rem]:flex">
           Check status
         </Link>
         <Link href="/suggest" className="btn-quiet hidden whitespace-nowrap md:inline-flex lg:max-xl:hidden">

@@ -50,7 +50,7 @@ export default function Home() {
   return (
     <>
       <section className="bg-platform">
-        <div className="wrap grid items-center gap-x-16 gap-y-10 pt-10 pb-28 md:pt-16 md:pb-32 lg:grid-cols-[1.12fr_1fr]">
+        <div className="wrap grid items-center gap-x-16 gap-y-10 *:min-w-0 pt-10 pb-28 md:pt-16 md:pb-32 lg:grid-cols-[1.12fr_1fr]">
           <div>
             <h1 className="max-w-[14ch] text-hero tracking-[-0.04em]">Find a university that UGC recognises</h1>
             <p className="mt-5 max-w-[50ch] text-ink-soft md:text-lg">
