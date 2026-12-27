@@ -35,7 +35,7 @@ export function Carousel({ label, slides }: { label: string; slides: { title: st
   });
 
   const arrow =
-    "grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-platform min-[88rem]:absolute min-[88rem]:top-[calc(50%-1.75rem)] min-[88rem]:size-12 min-[88rem]:-translate-y-1/2 min-[88rem]:bg-white/12 min-[88rem]:text-white min-[88rem]:hover:bg-white min-[88rem]:hover:text-ink min-[88rem]:focus-visible:outline-board";
+    "grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-platform lg:absolute lg:top-[calc(50%-1.375rem)] lg:size-11 2xl:size-12 lg:-translate-y-1/2 lg:bg-white/12 lg:text-white lg:hover:bg-white lg:hover:text-ink lg:focus-visible:outline-board";
 
   return (
     <section
@@ -63,8 +63,8 @@ export function Carousel({ label, slides }: { label: string; slides: { title: st
           </div>
         ))}
       </div>
-      <div className="flex h-14 items-center justify-center gap-1">
-        <button type="button" aria-label="Previous slide" onClick={() => go(active - 1)} className={`${arrow} min-[88rem]:left-5`}>
+      <div className="flex h-14 lg:h-11 items-center justify-center gap-1">
+        <button type="button" aria-label="Previous slide" onClick={() => go(active - 1)} className={`${arrow} lg:left-[1.2vw]`}>
           <Icon name="left" className="size-6" />
         </button>
         {slides.map((s, i) => (
@@ -75,7 +75,7 @@ export function Carousel({ label, slides }: { label: string; slides: { title: st
         <button type="button" aria-label={playing ? "Pause the slides" : "Play the slides"} onClick={() => setPlaying(!playing)} className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-platform hover:text-ink">
           <Icon name={playing ? "pause" : "play"} className="size-4.5" />
         </button>
-        <button type="button" aria-label="Next slide" onClick={() => go(active + 1)} className={`${arrow} min-[88rem]:right-5`}>
+        <button type="button" aria-label="Next slide" onClick={() => go(active + 1)} className={`${arrow} lg:right-[1.2vw]`}>
           <Icon name="right" className="size-6" />
         </button>
       </div>

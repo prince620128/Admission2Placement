@@ -12,7 +12,7 @@ import { courseWords, searchIndex } from "../src/data/search-index.ts";
 import { siteFaqs } from "../src/data/faqs.ts";
 import { photoFor } from "../src/data/photos.ts";
 import { programs } from "../src/data/programs.ts";
-import { joiningFaqs, journey, ourPart, phases, plans, startingPoints, trainings, yourPart } from "../src/data/trainings.ts";
+import { feeNotes, feeSums, joiningFaqs, journey, ourPart, phases, plans, startingPoints, trainings, yourPart } from "../src/data/trainings.ts";
 import { emi, payback } from "../src/lib/money.ts";
 import { searchItems } from "../src/lib/search.ts";
 
@@ -97,7 +97,7 @@ test("every course has its own photo, saved in both sizes", () => {
 });
 
 test("new content makes no banned promises", () => {
-  const text = JSON.stringify([courses, overviews, modeFacts, siteFaqs, checklist, stages, fields, inWriting, packageParts, trainings, startingPoints, phases, journey, yourPart, ourPart, plans, joiningFaqs]).toLowerCase();
+  const text = JSON.stringify([courses, overviews, modeFacts, siteFaqs, checklist, stages, fields, inWriting, packageParts, trainings, startingPoints, phases, journey, yourPart, ourPart, plans, feeNotes, feeSums, joiningFaqs]).toLowerCase();
   for (const phrase of ["100%", "assured", "guaranteed admission", "direct admission", "lowest fee guarantee", "no. 1", "best university"]) assert.ok(!text.includes(phrase), phrase);
 });
 

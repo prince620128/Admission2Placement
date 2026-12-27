@@ -1,10 +1,10 @@
 import type { IconId } from "../components/icon.tsx";
 
 /** What the business does, from the first form to the first job. */
-export const stages: { id: string; name: string; text: string; href: string; photo: "students" | "circuit" | "office" }[] = [
-  { id: "admission", name: "Admission", text: "Choose a recognised course and join it, with the full fee in front of you.", href: "/courses", photo: "students" },
-  { id: "training", name: "Training", text: "Learn the skills that employers ask for in the work you want.", href: "/placement#training", photo: "circuit" },
-  { id: "placement", name: "Placement", text: "Apply for jobs and prepare for interviews with our help.", href: "/placement#placement", photo: "office" },
+export const stages: { id: string; name: string; text: string; href: string; photo: string; at: string }[] = [
+  { id: "admission", name: "Admission", text: "Choose a recognised course and join it, with the full fee in front of you.", href: "/courses", photo: "admission", at: "50% 12%" },
+  { id: "training", name: "Training", text: "Learn the skills that employers ask for in the work you want.", href: "/placement#training", photo: "training", at: "50% 15%" },
+  { id: "placement", name: "Placement", text: "Apply for jobs and prepare for interviews with our help.", href: "/placement#placement", photo: "placement", at: "50% 0%" },
 ];
 
 /** Fields of work, and the courses here that lead to each. The roles are the ones on those course pages. */

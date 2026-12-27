@@ -149,7 +149,6 @@ export default function PlacementPage() {
       <section id="fees" className="wrap band">
         <SectionHead title="Choose how you study and pay" text="The training is the same in every plan. The way you attend and the way you pay are different." />
         <FeePlans />
-        <p className="mt-6 max-w-[80ch] text-ink-soft">These fees are for the training. Any other charge, including one for placement, must be written in your agreement before you pay.</p>
       </section>
 
       <section className="bg-mist">

@@ -7,7 +7,7 @@ const reading = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-rea
 
 export default function PlacementLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${heading.variable} ${reading.variable} font-[family-name:var(--font-reading)] [&_.wide]:font-[family-name:var(--font-heading)] [&_:is(h1,h2,h3)]:font-[family-name:var(--font-heading)] [&_:is(h1,h2)]:tracking-tight`}>
+    <div className={`${heading.variable} ${reading.variable} font-[family-name:var(--font-reading)] [&_.wide]:font-[family-name:var(--font-heading)] [&_:is(h1,h2,h3)]:font-[family-name:var(--font-heading)] [&_:is(h1,h2)]:tracking-tight md:[&_.band]:py-16`}>
       {children}
     </div>
   );

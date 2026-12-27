@@ -70,28 +70,40 @@ export const ourPart = [
   { name: "A written refund rule", text: "The refund terms of your plan are in your agreement. You get it before you pay." },
 ];
 
-/** Fee plans, as set by the owner on 27 December 2026. */
-export const plans: { name: string; mode: string; fee: string; line: string; who: string; points: string[]; pay: [string, string][] }[] = [
+/** Fee plans, as set by the owner on 27 and 28 December 2026. `pick` marks the plan we suggest first; it is not a sales figure. */
+export type Plan = { name: string; mode: string; fee: string; line: string; text: string; who: string; open?: boolean; pick?: boolean; points: string[]; pay: { when: string; much: string; note?: string }[] };
+export const plans: Plan[] = [
   {
-    name: "Classic", mode: "Classroom", fee: "₹4.25L", line: "Pay most of it after you get a job.", who: "For people who are not working now",
-    points: ["All classes in person", "Placement help until you are placed", "Speaking and interview practice included", "Balance only after you get a job"],
-    pay: [["When you join", "₹5,000"], ["During training", "Nothing more"], ["After you are placed", "Balance"]],
+    name: "Classic", mode: "In person", fee: "₹4.25L", line: "Pay after you get a job.", text: "For people who are not working now.", who: "Open to anyone who is not working now", open: true,
+    points: ["All classes in person", "Career help until you are placed", "Speaking and interview training included", "Pay the balance only after you get a job"],
+    pay: [{ when: "When you join", much: "₹5,000" }, { when: "During training", much: "Nothing more" }, { when: "After you are placed", much: "Balance", note: "Only after you get a job" }],
   },
   {
-    name: "Premium", mode: "Online, or part classroom", fee: "₹3.50L", line: "Pay in smaller parts.", who: "We confirm on the call if you can join",
-    points: ["Live classes, online or mixed", "7-day demo period first", "Placement help until you are placed", "Speaking and interview practice included"],
-    pay: [["When you join", "₹5,000"], ["After the 7-day demo", "₹45,000"], ["Before placement", "₹1,00,000"], ["After you are placed", "Balance"]],
+    name: "Premium", mode: "Hybrid or online", fee: "₹3.50L", line: "Flexible payments.", text: "Learn online or partly in person, and pay in parts.", who: "We confirm on your free call if you can join", pick: true,
+    points: ["Live classes, online or hybrid", "Start with a 7-day demo period", "Career help until you are placed", "Speaking and interview training included"],
+    pay: [{ when: "When you join", much: "₹5,000" }, { when: "After the 7-day demo", much: "₹45,000" }, { when: "Before placement", much: "₹1,00,000" }, { when: "After you are placed", much: "Balance" }],
   },
   {
-    name: "Elite", mode: "Evenings and weekends", fee: "₹3.0–3.5L", line: "Learn beside your job.", who: "For people who are working now",
-    points: ["Evening and weekend batches", "Pay part by part", "Help with your next job move", "Speaking and interview practice included"],
-    pay: [["When you join", "₹1–1.5L"], ["Balance", "As written in your agreement"]],
+    name: "Elite", mode: "Flexible", fee: "₹3.0–3.5L", line: "For working people.", text: "Evening and weekend batches that fit beside your job.", who: "We confirm on your free call if you can join",
+    points: ["Evening and weekend batches", "Pay part by part", "Career help for your next move", "Speaking and interview training included"],
+    pay: [{ when: "When you join", much: "₹1–1.5L" }, { when: "Balance", much: "As agreed", note: "Written in your agreement" }],
   },
   {
-    name: "Zen", mode: "At your own pace", fee: "₹75K", line: "The lowest fee.", who: "For fresh graduates who can study on their own",
-    points: ["Study at your own pace, with a mentor", "The same three parts", "A real project to show", "Pay as you finish each part"],
-    pay: [["Each part", "Pay as you go"]],
+    name: "Zen", mode: "Self-paced", fee: "₹75K", line: "At your own pace.", text: "For fresh graduates who can study on their own.", who: "Best for disciplined fresh graduates",
+    points: ["Self-paced, with help from a mentor", "The same three parts", "Real projects to show", "Pay as you finish each part"],
+    pay: [{ when: "Each part", much: "Pay per part", note: "As you progress" }],
   },
+];
+
+export const feeNotes = [
+  "Fees cover training only, including GST. Training fees start from ₹75,000.",
+  "Placement charges are separate and negotiable. They depend on your performance, attendance and evaluation. Get the amount in writing before you pay.",
+];
+
+/** Worked examples: 14 lakh a year is 3.5 lakh in three months, and 14 less 6 is 8. */
+export const feeSums = [
+  { name: "≈ 3 months' salary", text: "At a ₹14 LPA package, a ₹3.5L fee is about three months of pay." },
+  { name: "Waiting costs too", text: "A year at ₹6 LPA instead of ₹14 LPA is about ₹8 lakh less." },
 ];
 
 export const joiningFaqs = [
@@ -101,6 +113,6 @@ export const joiningFaqs = [
   { q: "Can I change my plan during training?", a: "Ask us before the next payment is due. We will tell you the new fee and dates in writing." },
   { q: "What if I am not placed?", a: "Interviews, referrals and coaching continue. Your agreement also states the refund terms of your plan. Read them before you pay." },
   { q: "What happens on the free career call?", a: "We ask about your studies, work and goals, then suggest a training and a plan. You do not have to join." },
-  { q: "Is there any charge besides the training fee?", a: "Any other charge, including one for placement, must be written in your agreement before you pay. If it is not there, do not pay it." },
+  { q: "Are placement charges included in the fee?", a: "No. The fee covers training. Placement charges are separate and negotiable, and depend on your performance, attendance and evaluation. The amount must be in your agreement before you pay." },
   { q: "What should I check in a job offer?", a: "The company's name and address, your role, the fixed pay, the city, the joining date and any bond. A real employer does not ask you to pay for the job." },
 ];
